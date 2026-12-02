@@ -458,6 +458,32 @@ boutons: "edit"      // uniquement "🚀 Charger et modifier" (= comportement ac
   
 /* SEANCES AMRAP */
   
+  { title: "🪢-III : Full Body Density (AMRAP)", material: ["station-dips"], body: "complet", duration: 30, type: "AMRAP", level: "Facile", boutons: "both",
+    desc: "<strong>AMRAP 30 min :</strong> 10 dips strict, 15 Pompes diamant, 20 fentes sautées, 15 tractions australiennes, 20 situps ou relevés de genoux barres à dips.",
+    details: { format_label: "DÉBUTANT — FULL BODY — AMRAP 15 MIN", intro: "Enchaîner le plus de tours possible pendant 15 minutes :", 
+        exercises: [
+        { text: "10 dips strict" },
+        { text: "15 Pompes diamant" },
+        { text: "20 fentes sautées" },
+        { text: "15 tractions australiennes" },
+        { text: "20 situps ou relevés de genoux barres à dips" }], 
+        conseil: "Avancez à votre rythme, faites des pauses quand vous en avez besoin, l'objectif est juste d'enchaîner le plus de tours confortablement.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡<br>🔹Modifier la séance avant de commencer? clic sur 🚀Charger|Modifier|Go!🚀",
+      chargeable: true,
+      chargement: {
+        type: "amrap",
+        nom: "Débutant - Full Body Essentiels",
+        duree_min: 15,
+        exercices: [
+          { text: "10 dips strict" },
+        { text: "15 Pompes diamant" },
+        { text: "20 fentes sautées" },
+        { text: "15 tractions australiennes" },
+        { text: "20 situps ou relevés de genoux barres à dips" }
+        ]
+      }
+    }},
+  
+  
   { title: "Débutant - Full Body Essentiels", material: ["poids-corps"], body: "complet", duration: 15, type: "AMRAP", level: "Facile", boutons: "both",
     desc: "<strong>AMRAP 15 min :</strong> 8 Squats, 6 Pompes sur genoux, 8 Sit-ups assistés, 10 sec gainage.",
     details: { format_label: "DÉBUTANT — FULL BODY — AMRAP 15 MIN", intro: "Enchaîner le plus de tours possible pendant 15 minutes :", exercises: [
@@ -1459,6 +1485,22 @@ boutons: "edit"      // uniquement "🚀 Charger et modifier" (= comportement ac
         }        
         }},
     
+    { title: "🪢-II : Full Body Density (FOR TIME)", material: ["TRX", "elastique"], body: "complet", duration: 0, type: "HYBRID", level: "Intense", boutons: "direct", desc: "<strong>4 TOURS FOR TIME:</strong> 20 squats bulgares avec élastique, 15 pompes TRX, 15 curls biceps TRX, 15 extensions triceps TRX, 1 minute de chaise avec élastique court aux genoux .",
+      details: { format_label: "4 TOURS FOR TIME", intro: "Effectuer 4 tours :", exercises: [
+          { text: "20 squats bulgares avec élastique" }, { text: "15 pompes TRX" }, { text: "15 curls biceps TRX" }, { text: "15 extensions triceps TRX" }, { text: "1 minute de chaise avec élastique court aux genoux" },
+        ], conseil: "-",
+        chargeable: true,
+        chargement: {
+        type: "fortime",
+        nom: "🪢-II : Full Body Density (FOR TIME)",
+        exercices: [
+            { text: "<u>4 ROUNDS :</u>" },
+            { text: "20 squats bulgares avec élastique" }, { text: "15 pompes TRX" }, { text: "15 curls biceps TRX" }, { text: "15 extensions triceps TRX" }, { text: "1 minute de chaise avec élastique court aux genoux" }
+        ]
+        }       
+        }},
+  
+  
     { title: "WOD HYBRID ROW | SKI | RUN", material: ["ski-erg", "rameur", "tapis-incurve"], body: "complet", duration: 48, type: "HYBRID", level: "Facile", boutons: "direct", desc: "<strong> 15 mins 🚣 / 15 mins ⛷️ / 15 mins 🏃 </strong>",
       details: { format_label: "HYBRID — FOR TIME", exercises: [
           { text: "15 MINUTES RAMEUR" }, { text: "15 MINUTES SKIERG" }, { text: "15 MINUTES RUN" } ], 
