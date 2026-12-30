@@ -435,22 +435,15 @@ body.dark-mode .cat-item:hover { background: #2a3020; }
 </head>
 <body>
 
-<nav>
-  <div class="nav-container">
-    <div class="logo">
-      <a href="index.html"><img src="images/ICONETHT_1.png" alt="Logo"></a>
+<header class="page-header">
+    <div class="page-header-inner">
+        <a href="index.html" class="page-header-home" title="Retour à l'accueil">
+            <img src="images/ICONETHT_1.png" alt="Logo THT" class="page-header-logo">
+            <span class="page-header-home-txt" title="Retour à l'accueil">↩</span>
+        </a>
+        <span class="page-header-title">PROGRAMMES</span>
     </div>
-    <ul>
-      <li><a href="index.html">ENTRAÎNEMENTS</a></li>
-      <li><a href="infos.html">INFOS &amp; SUIVI</a></li>
-      <li><a href="chrono.html">CHRONOS</a></li>
-      <li><a href="seances_perso.html">MA SÉANCE</a></li>
-      <li><a href="programme.html" class="active">MON PROGRAMME</a></li>
-    </ul>
-    <div class="nav-spacer"></div>
-    <button id="btn-darkmode" onclick="toggleDarkMode()" style="background:none;border:1px solid #555;border-radius:6px;font-size:0.8em;font-weight:700;cursor:pointer;padding:4px 10px;color:#fff;width:70px;letter-spacing:0.05em;">DARK</button>
-  </div>
-</nav>
+</header>
 
 <main>
 <div class="prog-wrap">
@@ -655,22 +648,6 @@ body.dark-mode .cat-item:hover { background: #2a3020; }
 
 <script>
 /* ═══════════════════════════════════════════════════════
-   DARK MODE
-═══════════════════════════════════════════════════════ */
-function toggleDarkMode() {
-  var isDark = document.body.classList.toggle('dark-mode');
-  localStorage.setItem('tht_darkmode', isDark ? '1' : '0');
-  document.getElementById('btn-darkmode').textContent = isDark ? 'LIGHT' : 'DARK';
-}
-(function() {
-  if (localStorage.getItem('tht_darkmode') === '1') {
-    document.body.classList.add('dark-mode');
-    var btn = document.getElementById('btn-darkmode');
-    if (btn) btn.textContent = 'LIGHT';
-  }
-})();
-
-/* ═══════════════════════════════════════════════════════
    CATALOGUE (séances de script.js importées)
    On charge script.js dynamiquement pour accéder à workouts[]
 ═══════════════════════════════════════════════════════ */
@@ -684,6 +661,31 @@ function initCatalogue() {
       return w.details && w.details.chargeable && w.details.chargement;
     });
   }
+}
+
+/* RÉFÉRENCES VERS LES SÉANCES RÉELLES
+   Un jour de programme "clé en main" peut pointer vers une séance
+   existante du site via `ref` (titre EXACT dans workouts) au lieu de
+   dupliquer son chargement. Une seule source de vérité : si tu modifies
+   la séance dans script.js, le programme suit automatiquement. */
+function trouverWorkout(titre) {
+  if (typeof workouts === 'undefined' || !workouts) return null;
+  for (var i = 0; i < workouts.length; i++) {
+    if (workouts[i].title === titre) return workouts[i];
+  }
+  return null;
+}
+
+function resoudreChargement(slot) {
+  if (slot.ref) {
+    var w = trouverWorkout(slot.ref);
+    if (w && w.details && w.details.chargeable && w.details.chargement) {
+      return w.details.chargement;
+    }
+    console.warn('[Programme] Séance introuvable dans workouts : "' + slot.ref + '" — vérifie le titre exact dans script.js.');
+    return null;
+  }
+  return slot.chargement || null;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -700,9 +702,9 @@ var PROGRAMMES_CEM = [
     structure: 'fixe',
     desc: 'Introduction au CrossTraining avec des séances courtes et accessibles. Alternance TABATA, renfo corps complet et cardio extérieur.',
     semaine_type: [
-      { jour: 1, label: 'Lundi',     type: 'indoor',    titre: 'WOD TABATA 30/10', icone: '🏋', chargement: { type:'tabata', nom:'WOD TABATA 30/10', travail:30, repos:10, rounds:2, exercices:[{text:'SQUATS'},{text:'BURPEES'},{text:'MOUNTAIN CLIMBERS'},{text:'JUMPING JACKS'},{text:'FENTES AVANT'}] } },
+      { jour: 1, label: 'Lundi',     type: 'indoor',    titre: 'WOD TABATA 30/10', icone: '🏋', ref: 'WOD TABATA 30/10' },
       { jour: 3, label: 'Mercredi',  type: 'exterieur', titre: 'Course 30 min', icone: '🏃', activite:'Course à pied', duree:30, consigne:'Allure modérée — zone 2' },
-      { jour: 5, label: 'Vendredi',  type: 'indoor',    titre: 'WOD EMOM — Force Express', icone: '💪', chargement: { type:'emom', nom:'WOD EMOM Force Express', duree_min:15, exercices:[{text:'10 SQUATS'},{text:'8 POMPES'},{text:'12 ABDOS'}] } }
+      { jour: 5, label: 'Vendredi',  type: 'indoor',    titre: 'WOD EMOM — Force Express', icone: '💪', ref: 'WOD EMOM — Force Express' }
     ]
   },
   {
@@ -718,33 +720,33 @@ var PROGRAMMES_CEM = [
       {
         label: 'Semaines 1-2 — Adaptation',
         jours: [
-          { jour: 1, label: 'Lundi',    type: 'indoor', titre: 'WOD TABATA 40/10', icone: '🏋', chargement: { type:'tabata', nom:'WOD TABATA 40/10', travail:40, repos:10, rounds:3, exercices:[{text:'SQUATS SAUTÉS'},{text:'POMPES'},{text:'SIT-UPS'},{text:'BURPEES'}] } },
+          { jour: 1, label: 'Lundi',    type: 'indoor', titre: 'WOD TABATA 40/10', icone: '🏋', ref: 'WOD TABATA 40/10' },
           { jour: 3, label: 'Mercredi', type: 'exterieur', titre: 'Course 25 min', icone: '🏃', activite:'Course à pied', duree:25, consigne:'Allure endurance' },
-          { jour: 5, label: 'Vendredi', type: 'indoor', titre: 'WOD EMOM Corps Complet', icone: '💪', chargement: { type:'emom', nom:'EMOM Corps Complet', duree_min:20, exercices:[{text:'12 POMPES'},{text:'15 SQUATS'},{text:'10 DIPS'},{text:'20 ABDOS'}] } }
+          { jour: 5, label: 'Vendredi', type: 'indoor', titre: 'WOD EMOM Corps Complet', icone: '💪', ref: 'WOD EMOM Corps Complet (S1-S2)' }
         ]
       },
       {
         label: 'Semaines 3-4 — Progression',
         jours: [
-          { jour: 1, label: 'Lundi',    type: 'indoor', titre: 'WOD AMRAP 15 min', icone: '🏋', chargement: { type:'amrap', nom:'AMRAP 15 min', duree_min:15, exercices:[{text:'10 BURPEES'},{text:'15 SQUATS'},{text:'10 POMPES'}] } },
+          { jour: 1, label: 'Lundi',    type: 'indoor', titre: 'WOD AMRAP 15 min', icone: '🏋', ref: 'WOD AMRAP 15 min (S3-S4)' },
           { jour: 3, label: 'Mercredi', type: 'exterieur', titre: 'Course 35 min', icone: '🏃', activite:'Course à pied', duree:35, consigne:'Allure endurance + 2×5 min tempo' },
-          { jour: 5, label: 'Vendredi', type: 'indoor', titre: 'WOD FOR TIME', icone: '⏱', chargement: { type:'fortime', nom:'FOR TIME 21-15-9', exercices:[{text:'BURPEES'},{text:'SQUATS'},{text:'POMPES'}], rounds_str:'21-15-9' } }
+          { jour: 5, label: 'Vendredi', type: 'indoor', titre: 'WOD FOR TIME', icone: '⏱', ref: 'WOD FOR TIME (S3-S4)' }
         ]
       },
       {
         label: 'Semaines 5-6 — Intensification',
         jours: [
-          { jour: 1, label: 'Lundi',    type: 'indoor', titre: 'TABATA 20/10 Intense', icone: '🔥', chargement: { type:'tabata', nom:'TABATA 20/10 Intense', travail:20, repos:10, rounds:4, exercices:[{text:'BURPEES'},{text:'SQUATS JUMP'},{text:'POMPES EXPLOSIVES'},{text:'MOUNTAIN CLIMBERS'}] } },
+          { jour: 1, label: 'Lundi',    type: 'indoor', titre: 'TABATA 20/10 Intense', icone: '🔥', ref: 'TABATA 20/10 Intense (S5-S6)' },
           { jour: 3, label: 'Mercredi', type: 'exterieur', titre: 'Course 45 min', icone: '🏃', activite:'Course à pied', duree:45, consigne:'Sortie longue allure modérée Z2' },
-          { jour: 5, label: 'Vendredi', type: 'indoor', titre: 'EMOM 25 min Force', icone: '💪', chargement: { type:'emom', nom:'EMOM 25 min Force', duree_min:25, exercices:[{text:'8 POMPES LENTES'},{text:'12 SQUATS PROFONDS'},{text:'10 DIPS'},{text:'15 ABDOS'},{text:'5 BURPEES'}] } }
+          { jour: 5, label: 'Vendredi', type: 'indoor', titre: 'EMOM 25 min Force', icone: '💪', ref: 'EMOM 25 min Force (S5-S6)' }
         ]
       },
       {
         label: 'Semaines 7-8 — Peak',
         jours: [
-          { jour: 1, label: 'Lundi',    type: 'indoor', titre: 'AMRAP 20 min Peak', icone: '🏆', chargement: { type:'amrap', nom:'AMRAP 20 min Peak', duree_min:20, exercices:[{text:'12 BURPEES'},{text:'20 SQUATS'},{text:'15 POMPES'},{text:'10 DIPS'}] } },
+          { jour: 1, label: 'Lundi',    type: 'indoor', titre: 'AMRAP 20 min Peak', icone: '🏆', ref: 'AMRAP 20 min Peak (S7-S8)' },
           { jour: 3, label: 'Mercredi', type: 'exterieur', titre: 'Course 50 min', icone: '🏃', activite:'Course à pied', duree:50, consigne:'Sortie longue + 3×5 min à allure soutenue' },
-          { jour: 5, label: 'Vendredi', type: 'indoor', titre: 'FOR TIME — Final', icone: '⏱', chargement: { type:'fortime', nom:'FOR TIME Final', exercices:[{text:'BURPEES'},{text:'SQUATS JUMP'},{text:'POMPES'},{text:'MOUNTAIN CLIMBERS'}], rounds_str:'21-15-9-6' } }
+          { jour: 5, label: 'Vendredi', type: 'indoor', titre: 'FOR TIME — Final', icone: '⏱', ref: 'FOR TIME — Final (S7-S8)' }
         ]
       }
     ]
@@ -760,9 +762,77 @@ var PROGRAMMES_CEM = [
     desc: 'Développez votre endurance vélo tout en renforçant le gainage et le haut du corps en indoor.',
     semaine_type: [
       { jour: 2, label: 'Mardi',    type: 'exterieur', titre: 'Vélo route 1h', icone: '🚴', activite:'Cyclisme sur route', duree:60, consigne:'Allure modérée — rythme conversation' },
-      { jour: 3, label: 'Mercredi', type: 'indoor',    titre: 'TABATA Gainage & Abdos', icone: '💪', chargement: { type:'tabata', nom:'TABATA Gainage', travail:30, repos:10, rounds:3, exercices:[{text:'PLANK'},{text:'MOUNTAIN CLIMBERS'},{text:'SIT-UPS'},{text:'SUPERMAN'},{text:'GAINAGE LATÉRAL'}] } },
+      { jour: 3, label: 'Mercredi', type: 'indoor',    titre: 'TABATA Gainage & Abdos', icone: '💪', ref: 'WOD TABATA 30/10 ABDOS GAINAGE' },
       { jour: 5, label: 'Vendredi', type: 'exterieur', titre: 'Vélo route 1h30', icone: '🚴', activite:'Cyclisme sur route', duree:90, consigne:'Sortie longue — allure endurance Z2' },
-      { jour: 6, label: 'Samedi',   type: 'indoor',    titre: 'EMOM Haut du corps', icone: '🏋', chargement: { type:'emom', nom:'EMOM Haut du corps', duree_min:15, exercices:[{text:'10 POMPES'},{text:'15 DIPS'},{text:'12 POMPES SERRÉES'}] } }
+      { jour: 6, label: 'Samedi',   type: 'indoor',    titre: 'EMOM Haut du corps', icone: '🏋', ref: 'EMOM Haut du corps' }
+    ]
+  },
+  {
+    id: 'ppl-muscu-8s',
+    titre: 'Push / Pull / Leg',
+    objectif: 'Force',
+    niveau: 'Intermédiaire',
+    jours: 3,
+    semaines: 8,
+    structure: 'prog',
+    desc: 'Programme de musculation classique Push/Pull/Leg sur 8 semaines. Exercices fixes et noms stables pour que le carnet muscu rappelle automatiquement vos résultats de la séance précédente et vous permette de progresser en poids et en reps.',
+    progression: [
+      {
+        label: 'Semaines 1-2 — Prise en main',
+        jours: [
+          { jour: 1, label: 'Lundi',    type: 'indoor', titre: 'PUSH — Pectoraux / Épaules / Triceps', icone: '💪',
+            ref: 'PUSH — Pectoraux / Épaules / Triceps (S1-S2)'
+          },
+          { jour: 3, label: 'Mercredi', type: 'indoor', titre: 'PULL — Dos / Biceps', icone: '🔙',
+            ref: 'PULL — Dos / Biceps (S1-S2)'
+          },
+          { jour: 5, label: 'Vendredi', type: 'indoor', titre: 'LEG — Quadriceps / Ischio / Mollets', icone: '🦵',
+            ref: 'LEG — Quadriceps / Ischio / Mollets (S1-S2)'
+          }
+        ]
+      },
+      {
+        label: 'Semaines 3-4 — Progression (+1 série)',
+        jours: [
+          { jour: 1, label: 'Lundi',    type: 'indoor', titre: 'PUSH — Pectoraux / Épaules / Triceps', icone: '💪',
+            ref: 'PUSH — Pectoraux / Épaules / Triceps (S3-S4)'
+          },
+          { jour: 3, label: 'Mercredi', type: 'indoor', titre: 'PULL — Dos / Biceps', icone: '🔙',
+            ref: 'PULL — Dos / Biceps (S3-S4)'
+          },
+          { jour: 5, label: 'Vendredi', type: 'indoor', titre: 'LEG — Quadriceps / Ischio / Mollets', icone: '🦵',
+            ref: 'LEG — Quadriceps / Ischio / Mollets (S3-S4)'
+          }
+        ]
+      },
+      {
+        label: 'Semaines 5-6 — Intensification (charges +)',
+        jours: [
+          { jour: 1, label: 'Lundi',    type: 'indoor', titre: 'PUSH — Pectoraux / Épaules / Triceps', icone: '💪',
+            ref: 'PUSH — Pectoraux / Épaules / Triceps (S5-S6)'
+          },
+          { jour: 3, label: 'Mercredi', type: 'indoor', titre: 'PULL — Dos / Biceps', icone: '🔙',
+            ref: 'PULL — Dos / Biceps (S5-S6)'
+          },
+          { jour: 5, label: 'Vendredi', type: 'indoor', titre: 'LEG — Quadriceps / Ischio / Mollets', icone: '🦵',
+            ref: 'LEG — Quadriceps / Ischio / Mollets (S5-S6)'
+          }
+        ]
+      },
+      {
+        label: 'Semaines 7-8 — Peak (force maximale)',
+        jours: [
+          { jour: 1, label: 'Lundi',    type: 'indoor', titre: 'PUSH — Pectoraux / Épaules / Triceps', icone: '💪',
+            ref: 'PUSH — Pectoraux / Épaules / Triceps (S7-S8)'
+          },
+          { jour: 3, label: 'Mercredi', type: 'indoor', titre: 'PULL — Dos / Biceps', icone: '🔙',
+            ref: 'PULL — Dos / Biceps (S7-S8)'
+          },
+          { jour: 5, label: 'Vendredi', type: 'indoor', titre: 'LEG — Quadriceps / Ischio / Mollets', icone: '🦵',
+            ref: 'LEG — Quadriceps / Ischio / Mollets (S7-S8)'
+          }
+        ]
+      }
     ]
   },
   {
@@ -775,11 +845,11 @@ var PROGRAMMES_CEM = [
     structure: 'fixe',
     desc: 'Programme intensif mêlant WODs, musculation et cardio extérieur. Pour les sportifs confirmés cherchant à progresser sur tous les plans.',
     semaine_type: [
-      { jour: 1, label: 'Lundi',    type: 'indoor',    titre: 'WOD AMRAP 20 min', icone: '🔥', chargement: { type:'amrap', nom:'AMRAP 20 min', duree_min:20, exercices:[{text:'10 BURPEES'},{text:'15 SQUATS JUMP'},{text:'10 POMPES EXPLOSIVES'},{text:'20 MOUNTAIN CLIMBERS'}] } },
+      { jour: 1, label: 'Lundi',    type: 'indoor',    titre: 'WOD AMRAP 20 min', icone: '🔥', ref: 'WOD AMRAP 20 min' },
       { jour: 2, label: 'Mardi',    type: 'exterieur', titre: 'Course 45 min', icone: '🏃', activite:'Course à pied', duree:45, consigne:'Allure modérée Z2 — récupération active' },
-      { jour: 3, label: 'Mercredi', type: 'indoor',    titre: 'EMOM Force 25 min', icone: '💪', chargement: { type:'emom', nom:'EMOM Force 25 min', duree_min:25, exercices:[{text:'10 POMPES LENTES'},{text:'15 SQUATS PROFONDS'},{text:'8 DIPS'},{text:'20 ABDOS'},{text:'5 BURPEES'}] } },
+      { jour: 3, label: 'Mercredi', type: 'indoor',    titre: 'EMOM Force 25 min', icone: '💪', ref: 'EMOM Force 25 min' },
       { jour: 4, label: 'Jeudi',    type: 'exterieur', titre: 'Vélo 1h', icone: '🚴', activite:'Cyclisme sur route', duree:60, consigne:'Sortie active — quelques accélérations courtes' },
-      { jour: 5, label: 'Vendredi', type: 'indoor',    titre: 'FOR TIME — Benchmark', icone: '⏱', chargement: { type:'fortime', nom:'FOR TIME Benchmark', exercices:[{text:'BURPEES'},{text:'SQUATS JUMP'},{text:'POMPES'},{text:'DIPS'}], rounds_str:'21-15-9' } }
+      { jour: 5, label: 'Vendredi', type: 'indoor',    titre: 'FOR TIME — Benchmark', icone: '⏱', ref: 'FOR TIME — Benchmark' }
     ]
   }
 ];
@@ -1258,6 +1328,11 @@ function jourOffset(jour) {
 
 function creerSeance(slot, date, semaineIdx) {
   var s = Object.assign({}, slot);
+  // Résolution au démarrage : si le slot utilise `ref`, on charge le vrai
+  // contenu de la séance depuis workouts (titre exact). Sinon on garde le
+  // chargement inline (séance spécifique au programme).
+  s.titre = s.titre || (s.ref ? s.ref : 'Séance');
+  s.chargement = resoudreChargement(slot);
   s.date = date.toISOString();
   s.semaineIdx = semaineIdx;
   s.faite = false;
@@ -1328,6 +1403,27 @@ function afficherPlanning() {
   });
 }
 
+/* ── Résumé carnet muscu pour séance précédente ── */
+function getDerniereSeanceMuscu(nomSeance) {
+  try {
+    var carnet = JSON.parse(localStorage.getItem('muscu_carnet')) || {};
+    var seances = carnet[nomSeance];
+    if (!seances || !seances.length) return null;
+    var derniere = seances[seances.length - 1];
+    // Calculer volume total et 1RM estimé
+    var volTotal = 0;
+    var best1RM = 0;
+    (derniere.resultats || []).forEach(function(exo) {
+      (exo.series || []).forEach(function(sr) {
+        volTotal += (sr.reps || 0) * (sr.poids || 0);
+        var rm = sr.poids && sr.reps ? Math.round(sr.poids / (1.0278 - 0.0278 * sr.reps)) : 0;
+        if (rm > best1RM) best1RM = rm;
+      });
+    });
+    return { date: derniere.date ? derniere.date.split(' ')[0] : '?', volTotal: volTotal, best1RM: best1RM };
+  } catch(e) { return null; }
+}
+
 function renderJourPlanning(s, idx) {
   var el = document.createElement('div');
   el.className = 'jour-planning' + (isToday(s.date) ? ' jp-today' : '');
@@ -1335,11 +1431,24 @@ function renderJourPlanning(s, idx) {
   var status = s.type === 'repos' ? '😴' : s.faite ? '✅' : isPast(s.date) && !isToday(s.date) ? '⚠️' : '⬜';
   var label = formatDate(s.date);
 
+  // Résumé séance précédente pour les séances muscu
+  var prevHtml = '';
+  if (s.type === 'indoor' && s.chargement && s.chargement.type === 'muscu' && !s.faite) {
+    var prev = getDerniereSeanceMuscu(s.chargement.nom);
+    if (prev) {
+      var parts = ['📅 ' + prev.date];
+      if (prev.volTotal) parts.push('Vol. ' + prev.volTotal.toLocaleString('fr-FR') + ' kg');
+      if (prev.best1RM) parts.push('1RM ~' + prev.best1RM + ' kg');
+      prevHtml = '<div class="jp-meta" style="color:#888;font-style:italic;">Dernière fois : ' + parts.join(' · ') + '</div>';
+    }
+  }
+
   el.innerHTML =
     '<span class="jp-status">' + status + '</span>' +
     '<span class="jp-label">' + label + '</span>' +
     '<div class="jp-info"><div class="jp-titre">' + (s.icone||'') + ' ' + (s.titre||'') + '</div>' +
     '<div class="jp-meta">' + (s.type==='repos' ? 'Journée de récupération' : s.type==='exterieur' ? (s.duree ? s.duree+' min — ' : '') + (s.consigne||'') : s.type||'') + '</div>' +
+    prevHtml +
     (s.faite && s.resultats ? '<div class="jp-meta" style="color:var(--done);">✓ ' + renderResultats(s.resultats) + '</div>' : '') +
     '</div>' +
     '<div class="jp-actions">' + renderActions(s, idx) + '</div>';
@@ -1371,7 +1480,9 @@ function renderActions(s, idx) {
     }
     html += '<button class="jp-btn jp-btn-relancer" onclick="marquerNonFaite(' + idx + ')" style="font-size:0.72em;padding:4px 10px;">✕ Annuler</button>';
   }
-  if (s.type !== 'indoor') {
+  // Validation manuelle pour toutes les séances (indoor inclus) :
+  // la séance n'est comptée "faite" que quand tu le confirmes, plus au lancement.
+  if (s.type === 'indoor' || (!s.faite)) {
     html += '<button class="jp-btn jp-btn-valider" onclick="marquerFaite(' + idx + ')" style="font-size:0.72em;padding:4px 10px;">' + (s.faite ? '✓' : '✅ Valider') + '</button>';
   }
   return html;
@@ -1383,10 +1494,52 @@ function renderActions(s, idx) {
 function lancerSeanceIndoor(idx) {
   var s = programmeActif.seances[idx];
   if (!s || !s.chargement) return;
-  // Marquer comme faite automatiquement au lancement
-  marquerFaite(idx, true);
-  var encoded = encodeURIComponent(JSON.stringify(s.chargement));
+  // La séance n'est PAS marquée "faite" ici : le lancement ne compte
+  // pas comme une séance accomplie. Utilise "✅ Valider" après l'avoir
+  // réellement terminée (ou "↺ Relancer" pour la refaire).
+  // SURCHARGE PROGRESSIVE : pour une séance muscu, on pré-remplit les
+  // poids de la dernière fois (carnet muscu) pour pouvoir monter en charge.
+  var charge = avecPoidsPrecedents(s.chargement);
+  var encoded = encodeURIComponent(JSON.stringify(charge));
   window.location.href = 'seances_perso.html?seance=' + encoded;
+}
+
+/* SURCHARGE PROGRESSIVE
+   Retourne une copie du chargement muscu où chaque série porte le poids
+   utilisé lors de la dernière réalisation de cette séance (muscu_carnet,
+   même clé que le carnet de seances_perso/infos). Première fois : aucun
+   historique, la séance générique est envoyée telle quelle (poids 0).
+   Séance n+1 : les poids de la séance n sont pré-chargés, à toi de monter
+   un peu. L'original (planning sauvegardé) reste générique et intact. */
+function avecPoidsPrecedents(chargement) {
+  if (!chargement || chargement.type !== 'muscu' || !chargement.blocs) return chargement;
+  var carnet = {};
+  try { carnet = JSON.parse(localStorage.getItem('muscu_carnet')) || {}; } catch(e) { return chargement; }
+  var historique = carnet[chargement.nom];
+  if (!historique || !historique.length) return chargement;
+  var derniere = historique[historique.length - 1];
+  if (!derniere || !derniere.resultats || !derniere.resultats.length) return chargement;
+
+  var copie = JSON.parse(JSON.stringify(chargement));
+  var modifie = false;
+  var posExo = 0; // position de l'exercice dans la séance (au cas où le carnet n'a pas les noms)
+  copie.blocs.forEach(function(bloc) {
+    (bloc.exos || []).forEach(function(exo) {
+      var i = posExo++;
+      // exercice correspondant dans le carnet : par nom si dispo, sinon par position
+      var prev = null;
+      derniere.resultats.forEach(function(r) { if (r.nom && r.nom === exo.nom) prev = r; });
+      if (!prev) prev = derniere.resultats[i];
+      if (!prev || !prev.series) return;
+      (exo.series || []).forEach(function(sr, j) {
+        if (prev.series[j] && typeof prev.series[j].poids === 'number' && prev.series[j].poids > 0) {
+          sr.poids = prev.series[j].poids;
+          modifie = true;
+        }
+      });
+    });
+  });
+  return modifie ? copie : chargement;
 }
 
 function marquerFaite(idx, silencieux) {

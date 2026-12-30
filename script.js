@@ -316,9 +316,9 @@ boutons: "edit"      // uniquement "🚀 Charger et modifier" (= comportement ac
     type: "TABATA",
     level: "Facile",
     boutons: "direct",
-    desc: "<strong>20 sec travail / 10 sec - 20 minutes</strong> <br>'Programme débutant 10min/jour'",
+    desc: "<strong>20 sec travail / 10 sec - 10 minutes</strong> <br>'Programme débutant 10min/jour'",
     details: {
-      format_label: "TABATA HAUT DU CORPS — 20 min",
+      format_label: "TABATA HAUT DU CORPS — 10 min",
       intro: "20 sec travail / 10 sec repos — 2 tours :",
       exercises: [
         { text: "20 sec Superman / 10 sec repos" },
@@ -458,7 +458,7 @@ boutons: "edit"      // uniquement "🚀 Charger et modifier" (= comportement ac
   
 /* SEANCES AMRAP */
   
-  { title: "🪢-III : Full Body Density (AMRAP)", material: ["station-dips"], body: "complet", duration: 30, type: "AMRAP", level: "Facile", boutons: "both",
+  { title: "🪢-III : Full Body Density (AMRAP)", material: ["station-dips"], body: "complet", duration: 30, type: "AMRAP", level: "Intense", boutons: "both",
     desc: "<strong>AMRAP 30 min :</strong> 10 dips strict, 15 Pompes diamant, 20 fentes sautées, 15 tractions australiennes, 20 situps ou relevés de genoux barres à dips.",
     details: { format_label: "DÉBUTANT — FULL BODY — AMRAP 15 MIN", intro: "Enchaîner le plus de tours possible pendant 15 minutes :", 
         exercises: [
@@ -4621,10 +4621,334 @@ boutons: "edit"      // uniquement "🚀 Charger et modifier" (= comportement ac
                 ]
             }
         }
+    },
+
+
+
+
+  /* ═══ SÉANCES DES PROGRAMMES CLÉ EN MAIN (programme.html) — migrées au catalogue ═══ */
+
+  { title: "WOD EMOM — Force Express", material: ['poids-corps'], body: "complet", duration: 15, type: "EMOM", level: "Facile", boutons: "both",
+    desc: "<strong>Chaque minute : </strong> 10 SQUATS, 8 POMPES, 12 ABDOS.",
+    details: { format_label: "WOD EMOM — FORCE EXPRESS", intro: "Chaque minute : ", exercises: [
+        { text: "10 SQUATS" },
+        { text: "8 POMPES" },
+        { text: "12 ABDOS" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'emom',nom: 'WOD EMOM Force Express',duree_min: 15,exercices: [{text: '10 SQUATS'},{text: '8 POMPES'},{text: '12 ABDOS'}]}
     }
+  },
 
+  { title: "WOD EMOM Corps Complet (S1-S2)", material: ['poids-corps','station-dips'], body: "complet", duration: 20, type: "EMOM", level: "Facile", boutons: "both",
+    desc: "<strong>Chaque minute : </strong> 12 POMPES, 15 SQUATS, 10 DIPS, 20 ABDOS.",
+    details: { format_label: "WOD EMOM CORPS COMPLET (S1-S2)", intro: "Chaque minute : ", exercises: [
+        { text: "12 POMPES" },
+        { text: "15 SQUATS" },
+        { text: "10 DIPS" },
+        { text: "20 ABDOS" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'emom',nom: 'EMOM Corps Complet',duree_min: 20,exercices: [{text: '12 POMPES'},{text: '15 SQUATS'},{text: '10 DIPS'},{text: '20 ABDOS'}]}
+    }
+  },
 
+  { title: "WOD AMRAP 15 min (S3-S4)", material: ['poids-corps'], body: "complet", duration: 15, type: "AMRAP", level: "Moyen", boutons: "both",
+    desc: "<strong>Pendant 15 minutes, enchaîner : </strong> 10 BURPEES, 15 SQUATS, 10 POMPES.",
+    details: { format_label: "WOD AMRAP 15 MIN (S3-S4)", intro: "Pendant 15 minutes, enchaîner : ", exercises: [
+        { text: "10 BURPEES" },
+        { text: "15 SQUATS" },
+        { text: "10 POMPES" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'amrap',nom: 'AMRAP 15 min',duree_min: 15,exercices: [{text: '10 BURPEES'},{text: '15 SQUATS'},{text: '10 POMPES'}]}
+    }
+  },
 
+  { title: "WOD FOR TIME (S3-S4)", material: ['poids-corps'], body: "complet", duration: 0, type: "FOR TIME", level: "Moyen", boutons: "both",
+    desc: "<strong>Pour le temps (21-15-9) : </strong> BURPEES, SQUATS, POMPES.",
+    details: { format_label: "WOD FOR TIME (S3-S4)", intro: "Pour le temps (21-15-9) : ", exercises: [
+        { text: "BURPEES" },
+        { text: "SQUATS" },
+        { text: "POMPES" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'fortime',nom: 'FOR TIME 21-15-9',exercices: [{text: 'BURPEES'},{text: 'SQUATS'},{text: 'POMPES'}],rounds_str: '21-15-9'}
+    }
+  },
+
+  { title: "TABATA 20/10 Intense (S5-S6)", material: ['poids-corps'], body: "complet", duration: 8, type: "TABATA", level: "Intense", boutons: "both",
+    desc: "<strong>20 sec travail / 10 sec repos — 4 tours : </strong> BURPEES, SQUATS JUMP, POMPES EXPLOSIVES, MOUNTAIN CLIMBERS.",
+    details: { format_label: "TABATA 20/10 INTENSE (S5-S6)", intro: "20 sec travail / 10 sec repos — 4 tours : ", exercises: [
+        { text: "BURPEES" },
+        { text: "SQUATS JUMP" },
+        { text: "POMPES EXPLOSIVES" },
+        { text: "MOUNTAIN CLIMBERS" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'tabata',nom: 'TABATA 20/10 Intense',travail: 20,repos: 10,rounds: 4,exercices: [{text: 'BURPEES'},{text: 'SQUATS JUMP'},{text: 'POMPES EXPLOSIVES'},{text: 'MOUNTAIN CLIMBERS'}]}
+    }
+  },
+
+  { title: "EMOM 25 min Force (S5-S6)", material: ['poids-corps','station-dips'], body: "complet", duration: 25, type: "EMOM", level: "Intense", boutons: "both",
+    desc: "<strong>Chaque minute : </strong> 8 POMPES LENTES, 12 SQUATS PROFONDS, 10 DIPS, 15 ABDOS, 5 BURPEES.",
+    details: { format_label: "EMOM 25 MIN FORCE (S5-S6)", intro: "Chaque minute : ", exercises: [
+        { text: "8 POMPES LENTES" },
+        { text: "12 SQUATS PROFONDS" },
+        { text: "10 DIPS" },
+        { text: "15 ABDOS" },
+        { text: "5 BURPEES" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'emom',nom: 'EMOM 25 min Force',duree_min: 25,exercices: [{text: '8 POMPES LENTES'},{text: '12 SQUATS PROFONDS'},{text: '10 DIPS'},{text: '15 ABDOS'},{text: '5 BURPEES'}]}
+    }
+  },
+
+  { title: "AMRAP 20 min Peak (S7-S8)", material: ['poids-corps','station-dips'], body: "complet", duration: 20, type: "AMRAP", level: "Intense", boutons: "both",
+    desc: "<strong>Pendant 20 minutes, enchaîner : </strong> 12 BURPEES, 20 SQUATS, 15 POMPES, 10 DIPS.",
+    details: { format_label: "AMRAP 20 MIN PEAK (S7-S8)", intro: "Pendant 20 minutes, enchaîner : ", exercises: [
+        { text: "12 BURPEES" },
+        { text: "20 SQUATS" },
+        { text: "15 POMPES" },
+        { text: "10 DIPS" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'amrap',nom: 'AMRAP 20 min Peak',duree_min: 20,exercices: [{text: '12 BURPEES'},{text: '20 SQUATS'},{text: '15 POMPES'},{text: '10 DIPS'}]}
+    }
+  },
+
+  { title: "FOR TIME — Final (S7-S8)", material: ['poids-corps'], body: "complet", duration: 0, type: "FOR TIME", level: "Intense", boutons: "both",
+    desc: "<strong>Pour le temps (21-15-9-6) : </strong> BURPEES, SQUATS JUMP, POMPES, MOUNTAIN CLIMBERS.",
+    details: { format_label: "FOR TIME — FINAL (S7-S8)", intro: "Pour le temps (21-15-9-6) : ", exercises: [
+        { text: "BURPEES" },
+        { text: "SQUATS JUMP" },
+        { text: "POMPES" },
+        { text: "MOUNTAIN CLIMBERS" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'fortime',nom: 'FOR TIME Final',exercices: [{text: 'BURPEES'},{text: 'SQUATS JUMP'},{text: 'POMPES'},{text: 'MOUNTAIN CLIMBERS'}],rounds_str: '21-15-9-6'}
+    }
+  },
+
+  { title: "EMOM Haut du corps", material: ['poids-corps','station-dips'], body: "complet", duration: 15, type: "EMOM", level: "Moyen", boutons: "both",
+    desc: "<strong>Chaque minute : </strong> 10 POMPES, 15 DIPS, 12 POMPES SERRÉES.",
+    details: { format_label: "EMOM HAUT DU CORPS", intro: "Chaque minute : ", exercises: [
+        { text: "10 POMPES" },
+        { text: "15 DIPS" },
+        { text: "12 POMPES SERRÉES" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'emom',nom: 'EMOM Haut du corps',duree_min: 15,exercices: [{text: '10 POMPES'},{text: '15 DIPS'},{text: '12 POMPES SERRÉES'}]}
+    }
+  },
+
+  { title: "PUSH — Pectoraux / Épaules / Triceps (S1-S2)", material: ['poids-corps','station-dips','haltere','machineguidee'], body: "haut", duration: 0, type: "MUSCU", level: "Moyen", boutons: "both",
+    desc: "<strong>Séance de renforcement musculaire. Ajuste les charges selon ton niveau.</strong> Développé couché : 10-10-10-10 reps, Développé militaire : 10-10-10 reps, Écarté haltères incliné : 12-12-12 reps, Dips : 12-12-12 reps, Extension triceps poulie : 15-15-15 reps.",
+    details: { format_label: "PUSH — PECTORAUX / ÉPAULES / TRICEPS (S1-S2)", intro: "Séance de renforcement musculaire. Ajuste les charges selon ton niveau.", exercises: [
+        { text: "Développé couché : 10-10-10-10 reps" },
+        { text: "Développé militaire : 10-10-10 reps" },
+        { text: "Écarté haltères incliné : 12-12-12 reps" },
+        { text: "Dips : 12-12-12 reps" },
+        { text: "Extension triceps poulie : 15-15-15 reps" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'muscu',nom: 'PUSH — Pectoraux / Épaules / Triceps (S1-S2)',recupSerie: 90,recupBloc: 120,blocs: [{type: 'solo',exos: [{nom: 'Développé couché',series: [{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Développé militaire',series: [{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Écarté haltères incliné',series: [{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 12,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Dips',series: [{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 12,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Extension triceps poulie',series: [{reps: 15,poids: 0},{reps: 15,poids: 0},{reps: 15,poids: 0}]}]}]}
+    }
+  },
+
+  { title: "PULL — Dos / Biceps (S1-S2)", material: ['poids-corps','haltere','traction','barre'], body: "haut", duration: 0, type: "MUSCU", level: "Moyen", boutons: "both",
+    desc: "<strong>Séance de renforcement musculaire. Ajuste les charges selon ton niveau.</strong> Tractions : 8-8-8-8 reps, Rowing barre : 10-10-10 reps, Tirage vertical poulie : 12-12-12 reps, Curl à la barre EZ : 12-12-12 reps, Curl incliné haltères : 12-12-12 reps.",
+    details: { format_label: "PULL — DOS / BICEPS (S1-S2)", intro: "Séance de renforcement musculaire. Ajuste les charges selon ton niveau.", exercises: [
+        { text: "Tractions : 8-8-8-8 reps" },
+        { text: "Rowing barre : 10-10-10 reps" },
+        { text: "Tirage vertical poulie : 12-12-12 reps" },
+        { text: "Curl à la barre EZ : 12-12-12 reps" },
+        { text: "Curl incliné haltères : 12-12-12 reps" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'muscu',nom: 'PULL — Dos / Biceps (S1-S2)',recupSerie: 90,recupBloc: 120,blocs: [{type: 'solo',exos: [{nom: 'Tractions',series: [{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Rowing barre',series: [{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Tirage vertical poulie',series: [{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 12,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Curl à la barre EZ',series: [{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 12,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Curl incliné haltères',series: [{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 12,poids: 0}]}]}]}
+    }
+  },
+
+  { title: "LEG — Quadriceps / Ischio / Mollets (S1-S2)", material: ['poids-corps','haltere','barre','machineguidee'], body: "bas", duration: 0, type: "MUSCU", level: "Moyen", boutons: "both",
+    desc: "<strong>Séance de renforcement musculaire. Ajuste les charges selon ton niveau.</strong> Squat barre : 10-10-10-10 reps, Leg press : 12-12-12 reps, Fentes marchées haltères : 12-12-12 reps, Leg curl couché : 12-12-12 reps, Mollets debout : 20-20-20 reps.",
+    details: { format_label: "LEG — QUADRICEPS / ISCHIO / MOLLETS (S1-S2)", intro: "Séance de renforcement musculaire. Ajuste les charges selon ton niveau.", exercises: [
+        { text: "Squat barre : 10-10-10-10 reps" },
+        { text: "Leg press : 12-12-12 reps" },
+        { text: "Fentes marchées haltères : 12-12-12 reps" },
+        { text: "Leg curl couché : 12-12-12 reps" },
+        { text: "Mollets debout : 20-20-20 reps" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'muscu',nom: 'LEG — Quadriceps / Ischio / Mollets (S1-S2)',recupSerie: 90,recupBloc: 120,blocs: [{type: 'solo',exos: [{nom: 'Squat barre',series: [{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Leg press',series: [{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 12,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Fentes marchées haltères',series: [{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 12,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Leg curl couché',series: [{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 12,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Mollets debout',series: [{reps: 20,poids: 0},{reps: 20,poids: 0},{reps: 20,poids: 0}]}]}]}
+    }
+  },
+
+  { title: "PUSH — Pectoraux / Épaules / Triceps (S3-S4)", material: ['poids-corps','station-dips','haltere','machineguidee'], body: "haut", duration: 0, type: "MUSCU", level: "Moyen", boutons: "both",
+    desc: "<strong>Séance de renforcement musculaire. Ajuste les charges selon ton niveau.</strong> Développé couché : 10-10-10-10-8 reps, Développé militaire : 10-10-10-10 reps, Écarté haltères incliné : 12-12-12-10 reps, Dips : 12-12-12-10 reps, Extension triceps poulie : 15-15-15 reps.",
+    details: { format_label: "PUSH — PECTORAUX / ÉPAULES / TRICEPS (S3-S4)", intro: "Séance de renforcement musculaire. Ajuste les charges selon ton niveau.", exercises: [
+        { text: "Développé couché : 10-10-10-10-8 reps" },
+        { text: "Développé militaire : 10-10-10-10 reps" },
+        { text: "Écarté haltères incliné : 12-12-12-10 reps" },
+        { text: "Dips : 12-12-12-10 reps" },
+        { text: "Extension triceps poulie : 15-15-15 reps" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'muscu',nom: 'PUSH — Pectoraux / Épaules / Triceps (S3-S4)',recupSerie: 90,recupBloc: 120,blocs: [{type: 'solo',exos: [{nom: 'Développé couché',series: [{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 8,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Développé militaire',series: [{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Écarté haltères incliné',series: [{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 10,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Dips',series: [{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 10,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Extension triceps poulie',series: [{reps: 15,poids: 0},{reps: 15,poids: 0},{reps: 15,poids: 0}]}]}]}
+    }
+  },
+
+  { title: "PULL — Dos / Biceps (S3-S4)", material: ['poids-corps','haltere','traction','barre'], body: "haut", duration: 0, type: "MUSCU", level: "Moyen", boutons: "both",
+    desc: "<strong>Séance de renforcement musculaire. Ajuste les charges selon ton niveau.</strong> Tractions : 8-8-8-8-6 reps, Rowing barre : 10-10-10-10 reps, Tirage vertical poulie : 12-12-12-10 reps, Curl à la barre EZ : 12-12-12 reps, Curl incliné haltères : 12-12-12 reps.",
+    details: { format_label: "PULL — DOS / BICEPS (S3-S4)", intro: "Séance de renforcement musculaire. Ajuste les charges selon ton niveau.", exercises: [
+        { text: "Tractions : 8-8-8-8-6 reps" },
+        { text: "Rowing barre : 10-10-10-10 reps" },
+        { text: "Tirage vertical poulie : 12-12-12-10 reps" },
+        { text: "Curl à la barre EZ : 12-12-12 reps" },
+        { text: "Curl incliné haltères : 12-12-12 reps" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'muscu',nom: 'PULL — Dos / Biceps (S3-S4)',recupSerie: 90,recupBloc: 120,blocs: [{type: 'solo',exos: [{nom: 'Tractions',series: [{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 6,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Rowing barre',series: [{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Tirage vertical poulie',series: [{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 10,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Curl à la barre EZ',series: [{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 12,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Curl incliné haltères',series: [{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 12,poids: 0}]}]}]}
+    }
+  },
+
+  { title: "LEG — Quadriceps / Ischio / Mollets (S3-S4)", material: ['poids-corps','haltere','barre','machineguidee'], body: "bas", duration: 0, type: "MUSCU", level: "Moyen", boutons: "both",
+    desc: "<strong>Séance de renforcement musculaire. Ajuste les charges selon ton niveau.</strong> Squat barre : 10-10-10-10-8 reps, Leg press : 12-12-12-10 reps, Fentes marchées haltères : 12-12-12-10 reps, Leg curl couché : 12-12-12 reps, Mollets debout : 20-20-20 reps.",
+    details: { format_label: "LEG — QUADRICEPS / ISCHIO / MOLLETS (S3-S4)", intro: "Séance de renforcement musculaire. Ajuste les charges selon ton niveau.", exercises: [
+        { text: "Squat barre : 10-10-10-10-8 reps" },
+        { text: "Leg press : 12-12-12-10 reps" },
+        { text: "Fentes marchées haltères : 12-12-12-10 reps" },
+        { text: "Leg curl couché : 12-12-12 reps" },
+        { text: "Mollets debout : 20-20-20 reps" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'muscu',nom: 'LEG — Quadriceps / Ischio / Mollets (S3-S4)',recupSerie: 90,recupBloc: 120,blocs: [{type: 'solo',exos: [{nom: 'Squat barre',series: [{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 8,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Leg press',series: [{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 10,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Fentes marchées haltères',series: [{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 10,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Leg curl couché',series: [{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 12,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Mollets debout',series: [{reps: 20,poids: 0},{reps: 20,poids: 0},{reps: 20,poids: 0}]}]}]}
+    }
+  },
+
+  { title: "PUSH — Pectoraux / Épaules / Triceps (S5-S6)", material: ['poids-corps','station-dips','haltere','machineguidee'], body: "haut", duration: 0, type: "MUSCU", level: "Intense", boutons: "both",
+    desc: "<strong>Séance de renforcement musculaire. Ajuste les charges selon ton niveau.</strong> Développé couché : 8-8-8-8-6 reps, Développé militaire : 8-8-8-8 reps, Écarté haltères incliné : 10-10-10-10 reps, Dips : 10-10-10-10 reps, Extension triceps poulie : 12-12-12-12 reps.",
+    details: { format_label: "PUSH — PECTORAUX / ÉPAULES / TRICEPS (S5-S6)", intro: "Séance de renforcement musculaire. Ajuste les charges selon ton niveau.", exercises: [
+        { text: "Développé couché : 8-8-8-8-6 reps" },
+        { text: "Développé militaire : 8-8-8-8 reps" },
+        { text: "Écarté haltères incliné : 10-10-10-10 reps" },
+        { text: "Dips : 10-10-10-10 reps" },
+        { text: "Extension triceps poulie : 12-12-12-12 reps" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'muscu',nom: 'PUSH — Pectoraux / Épaules / Triceps (S5-S6)',recupSerie: 90,recupBloc: 120,blocs: [{type: 'solo',exos: [{nom: 'Développé couché',series: [{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 6,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Développé militaire',series: [{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Écarté haltères incliné',series: [{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Dips',series: [{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Extension triceps poulie',series: [{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 12,poids: 0}]}]}]}
+    }
+  },
+
+  { title: "PULL — Dos / Biceps (S5-S6)", material: ['poids-corps','haltere','traction','barre'], body: "haut", duration: 0, type: "MUSCU", level: "Intense", boutons: "both",
+    desc: "<strong>Séance de renforcement musculaire. Ajuste les charges selon ton niveau.</strong> Tractions : 6-6-6-6-5 reps, Rowing barre : 8-8-8-8 reps, Tirage vertical poulie : 10-10-10-10 reps, Curl à la barre EZ : 10-10-10-10 reps, Curl incliné haltères : 10-10-10 reps.",
+    details: { format_label: "PULL — DOS / BICEPS (S5-S6)", intro: "Séance de renforcement musculaire. Ajuste les charges selon ton niveau.", exercises: [
+        { text: "Tractions : 6-6-6-6-5 reps" },
+        { text: "Rowing barre : 8-8-8-8 reps" },
+        { text: "Tirage vertical poulie : 10-10-10-10 reps" },
+        { text: "Curl à la barre EZ : 10-10-10-10 reps" },
+        { text: "Curl incliné haltères : 10-10-10 reps" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'muscu',nom: 'PULL — Dos / Biceps (S5-S6)',recupSerie: 90,recupBloc: 120,blocs: [{type: 'solo',exos: [{nom: 'Tractions',series: [{reps: 6,poids: 0},{reps: 6,poids: 0},{reps: 6,poids: 0},{reps: 6,poids: 0},{reps: 5,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Rowing barre',series: [{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Tirage vertical poulie',series: [{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Curl à la barre EZ',series: [{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Curl incliné haltères',series: [{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0}]}]}]}
+    }
+  },
+
+  { title: "LEG — Quadriceps / Ischio / Mollets (S5-S6)", material: ['poids-corps','haltere','barre','machineguidee'], body: "bas", duration: 0, type: "MUSCU", level: "Intense", boutons: "both",
+    desc: "<strong>Séance de renforcement musculaire. Ajuste les charges selon ton niveau.</strong> Squat barre : 8-8-8-8-6 reps, Leg press : 10-10-10-10 reps, Fentes marchées haltères : 10-10-10-10 reps, Leg curl couché : 10-10-10-10 reps, Mollets debout : 20-20-20-20 reps.",
+    details: { format_label: "LEG — QUADRICEPS / ISCHIO / MOLLETS (S5-S6)", intro: "Séance de renforcement musculaire. Ajuste les charges selon ton niveau.", exercises: [
+        { text: "Squat barre : 8-8-8-8-6 reps" },
+        { text: "Leg press : 10-10-10-10 reps" },
+        { text: "Fentes marchées haltères : 10-10-10-10 reps" },
+        { text: "Leg curl couché : 10-10-10-10 reps" },
+        { text: "Mollets debout : 20-20-20-20 reps" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'muscu',nom: 'LEG — Quadriceps / Ischio / Mollets (S5-S6)',recupSerie: 90,recupBloc: 120,blocs: [{type: 'solo',exos: [{nom: 'Squat barre',series: [{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 6,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Leg press',series: [{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Fentes marchées haltères',series: [{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Leg curl couché',series: [{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Mollets debout',series: [{reps: 20,poids: 0},{reps: 20,poids: 0},{reps: 20,poids: 0},{reps: 20,poids: 0}]}]}]}
+    }
+  },
+
+  { title: "PUSH — Pectoraux / Épaules / Triceps (S7-S8)", material: ['poids-corps','station-dips','haltere','machineguidee'], body: "haut", duration: 0, type: "MUSCU", level: "Intense", boutons: "both",
+    desc: "<strong>Séance de renforcement musculaire. Ajuste les charges selon ton niveau.</strong> Développé couché : 6-6-6-6-4 reps, Développé militaire : 6-6-6-6 reps, Écarté haltères incliné : 10-10-10-10 reps, Dips : 10-10-10-10 reps, Extension triceps poulie : 12-12-12-12 reps.",
+    details: { format_label: "PUSH — PECTORAUX / ÉPAULES / TRICEPS (S7-S8)", intro: "Séance de renforcement musculaire. Ajuste les charges selon ton niveau.", exercises: [
+        { text: "Développé couché : 6-6-6-6-4 reps" },
+        { text: "Développé militaire : 6-6-6-6 reps" },
+        { text: "Écarté haltères incliné : 10-10-10-10 reps" },
+        { text: "Dips : 10-10-10-10 reps" },
+        { text: "Extension triceps poulie : 12-12-12-12 reps" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'muscu',nom: 'PUSH — Pectoraux / Épaules / Triceps (S7-S8)',recupSerie: 120,recupBloc: 180,blocs: [{type: 'solo',exos: [{nom: 'Développé couché',series: [{reps: 6,poids: 0},{reps: 6,poids: 0},{reps: 6,poids: 0},{reps: 6,poids: 0},{reps: 4,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Développé militaire',series: [{reps: 6,poids: 0},{reps: 6,poids: 0},{reps: 6,poids: 0},{reps: 6,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Écarté haltères incliné',series: [{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Dips',series: [{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Extension triceps poulie',series: [{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 12,poids: 0},{reps: 12,poids: 0}]}]}]}
+    }
+  },
+
+  { title: "PULL — Dos / Biceps (S7-S8)", material: ['poids-corps','haltere','traction','barre'], body: "haut", duration: 0, type: "MUSCU", level: "Intense", boutons: "both",
+    desc: "<strong>Séance de renforcement musculaire. Ajuste les charges selon ton niveau.</strong> Tractions : 5-5-5-5-5 reps, Rowing barre : 6-6-6-6 reps, Tirage vertical poulie : 8-8-8-8 reps, Curl à la barre EZ : 8-8-8-8 reps, Curl incliné haltères : 10-10-10 reps.",
+    details: { format_label: "PULL — DOS / BICEPS (S7-S8)", intro: "Séance de renforcement musculaire. Ajuste les charges selon ton niveau.", exercises: [
+        { text: "Tractions : 5-5-5-5-5 reps" },
+        { text: "Rowing barre : 6-6-6-6 reps" },
+        { text: "Tirage vertical poulie : 8-8-8-8 reps" },
+        { text: "Curl à la barre EZ : 8-8-8-8 reps" },
+        { text: "Curl incliné haltères : 10-10-10 reps" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'muscu',nom: 'PULL — Dos / Biceps (S7-S8)',recupSerie: 120,recupBloc: 180,blocs: [{type: 'solo',exos: [{nom: 'Tractions',series: [{reps: 5,poids: 0},{reps: 5,poids: 0},{reps: 5,poids: 0},{reps: 5,poids: 0},{reps: 5,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Rowing barre',series: [{reps: 6,poids: 0},{reps: 6,poids: 0},{reps: 6,poids: 0},{reps: 6,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Tirage vertical poulie',series: [{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Curl à la barre EZ',series: [{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Curl incliné haltères',series: [{reps: 10,poids: 0},{reps: 10,poids: 0},{reps: 10,poids: 0}]}]}]}
+    }
+  },
+
+  { title: "LEG — Quadriceps / Ischio / Mollets (S7-S8)", material: ['poids-corps','haltere','barre','machineguidee'], body: "bas", duration: 0, type: "MUSCU", level: "Intense", boutons: "both",
+    desc: "<strong>Séance de renforcement musculaire. Ajuste les charges selon ton niveau.</strong> Squat barre : 6-6-6-6-4 reps, Leg press : 8-8-8-8 reps, Fentes marchées haltères : 8-8-8-8 reps, Leg curl couché : 8-8-8-8 reps, Mollets debout : 20-20-20-20 reps.",
+    details: { format_label: "LEG — QUADRICEPS / ISCHIO / MOLLETS (S7-S8)", intro: "Séance de renforcement musculaire. Ajuste les charges selon ton niveau.", exercises: [
+        { text: "Squat barre : 6-6-6-6-4 reps" },
+        { text: "Leg press : 8-8-8-8 reps" },
+        { text: "Fentes marchées haltères : 8-8-8-8 reps" },
+        { text: "Leg curl couché : 8-8-8-8 reps" },
+        { text: "Mollets debout : 20-20-20-20 reps" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'muscu',nom: 'LEG — Quadriceps / Ischio / Mollets (S7-S8)',recupSerie: 120,recupBloc: 180,blocs: [{type: 'solo',exos: [{nom: 'Squat barre',series: [{reps: 6,poids: 0},{reps: 6,poids: 0},{reps: 6,poids: 0},{reps: 6,poids: 0},{reps: 4,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Leg press',series: [{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Fentes marchées haltères',series: [{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Leg curl couché',series: [{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0},{reps: 8,poids: 0}]}]},{type: 'solo',exos: [{nom: 'Mollets debout',series: [{reps: 20,poids: 0},{reps: 20,poids: 0},{reps: 20,poids: 0},{reps: 20,poids: 0}]}]}]}
+    }
+  },
+
+  { title: "WOD AMRAP 20 min", material: ['poids-corps'], body: "complet", duration: 20, type: "AMRAP", level: "Intense", boutons: "both",
+    desc: "<strong>Pendant 20 minutes, enchaîner : </strong> 10 BURPEES, 15 SQUATS JUMP, 10 POMPES EXPLOSIVES, 20 MOUNTAIN CLIMBERS.",
+    details: { format_label: "WOD AMRAP 20 MIN", intro: "Pendant 20 minutes, enchaîner : ", exercises: [
+        { text: "10 BURPEES" },
+        { text: "15 SQUATS JUMP" },
+        { text: "10 POMPES EXPLOSIVES" },
+        { text: "20 MOUNTAIN CLIMBERS" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'amrap',nom: 'AMRAP 20 min',duree_min: 20,exercices: [{text: '10 BURPEES'},{text: '15 SQUATS JUMP'},{text: '10 POMPES EXPLOSIVES'},{text: '20 MOUNTAIN CLIMBERS'}]}
+    }
+  },
+
+  { title: "EMOM Force 25 min", material: ['poids-corps','station-dips'], body: "complet", duration: 25, type: "EMOM", level: "Intense", boutons: "both",
+    desc: "<strong>Chaque minute : </strong> 10 POMPES LENTES, 15 SQUATS PROFONDS, 8 DIPS, 20 ABDOS, 5 BURPEES.",
+    details: { format_label: "EMOM FORCE 25 MIN", intro: "Chaque minute : ", exercises: [
+        { text: "10 POMPES LENTES" },
+        { text: "15 SQUATS PROFONDS" },
+        { text: "8 DIPS" },
+        { text: "20 ABDOS" },
+        { text: "5 BURPEES" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'emom',nom: 'EMOM Force 25 min',duree_min: 25,exercices: [{text: '10 POMPES LENTES'},{text: '15 SQUATS PROFONDS'},{text: '8 DIPS'},{text: '20 ABDOS'},{text: '5 BURPEES'}]}
+    }
+  },
+
+  { title: "FOR TIME — Benchmark", material: ['poids-corps','station-dips'], body: "complet", duration: 0, type: "FOR TIME", level: "Intense", boutons: "both",
+    desc: "<strong>Pour le temps (21-15-9) : </strong> BURPEES, SQUATS JUMP, POMPES, DIPS.",
+    details: { format_label: "FOR TIME — BENCHMARK", intro: "Pour le temps (21-15-9) : ", exercises: [
+        { text: "BURPEES" },
+        { text: "SQUATS JUMP" },
+        { text: "POMPES" },
+        { text: "DIPS" }
+      ], conseil: "Séance issue d'un programme clé en main. Échauffe-toi avant, adapte intensité et charges à ton niveau.<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+      chargeable: true,
+      chargement: {type: 'fortime',nom: 'FOR TIME Benchmark',exercices: [{text: 'BURPEES'},{text: 'SQUATS JUMP'},{text: 'POMPES'},{text: 'DIPS'}],rounds_str: '21-15-9'}
+    }
+  },
 
 ];
 
@@ -4680,7 +5004,12 @@ function toggleFavori(title, btn) {
 
 function displayWorkouts() {
     const grid = document.getElementById('workout-grid');
-    
+
+    // Sécurité : ne rien faire si la page n'a pas de grille de séances
+    // (ex. programme.html, chrono.html, seances_perso.html… qui chargent
+    // script.js uniquement pour accéder au tableau `workouts`).
+    if (!grid) return;
+
     // Récupération de la recherche textuelle
     const searchInput = document.getElementById('search-input');
     const searchTerm = searchInput ? searchInput.value.toLowerCase() : "";

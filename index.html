@@ -4,608 +4,260 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="images/2090184-cddc39_ico.png">
-    <title>TOTAL HYBRID TRAINING</title>
+    <title>TOTAL HYBRID TRAINING — Accueil</title>
     <link rel="stylesheet" href="style.css">
-    <style>
-        /* Exercice cliquable avec image */
-        .modal-ex-img-link {
-            color: inherit;
-            text-decoration: underline;
-            text-decoration-style: dotted;
-            text-underline-offset: 3px;
-            cursor: pointer;
-        }
-        .modal-ex-img-link:hover { color: #1a237e; text-decoration-style: solid; }
-    </style>
 </head>
 <body>
 
-<nav>
-    <div class="nav-container">
-        <div class="logo">
-            <a href="index.html">
-                <img src="images/ICONETHT_1.png" alt="Logo">
-            </a>
-        </div>
-        <ul>
-            <li><a href="index.html">ENTRAÎNEMENTS</a></li>
-            <li><a href="infos.html">INFOS &amp; SUIVI</a></li>
-            <li><a href="chrono.html">CHRONOS</a></li>
-            <li><a href="seances_perso.html">MA SÉANCE</a></li>
-        </ul>
-        <div class="nav-spacer"></div>
+<header class="page-header accueil-header">
+    <div class="page-header-inner">
+        <img src="images/ICONETHT_1.png" alt="Logo THT" class="page-header-logo page-header-logo-big">
+        <span class="page-header-title accueil-titre">TOTAL HYBRID TRAINING</span>
     </div>
-</nav>
-    
-<main>
-    <h3 style="text-align: center;">HYBRID/CROSStraining ▪️ RENFO/MUSCU ▪️ CARDIO</h3>
+</header>
 
-    <!-- BARRE RECHERCHE + BOUTON FILTRES -->
-    <div class="search-toolbar">
-        <input type="text" id="search-input"
-               placeholder="🔍 Rechercher un exercice, un titre, un mouvement…"
-               class="search-toolbar-input">
-        <button class="btn-toggle-filtres" id="btn-toggle-filtres" onclick="toggleFiltres()" title="Afficher / Masquer les filtres">
-            ⚙️ Filtres <span id="filtres-badge" class="filtres-badge" style="display:none;">●</span> <span class="filtres-fleche">▼</span>
-        </button>
-        <button onclick="ouvrirModalSeancesPerso()" id="btn-mes-seances-perso" class="btn-mes-seances" title="Mes séances personnelles">
-            ⭐ Mes séances
-        </button>
-    </div>
+<main class="accueil-main">
 
-    <!-- PANNEAU FILTRES (rétractable) -->
-    <div class="filtres-panel" id="filtres-panel">
-        <div class="filtres-panel-inner">
-            <select id="filter-type">
-                <option value="all">🔼 Types de séance : tous 🔼</option>
-                <option value="AMRAP">AMRAP</option>
-                <option value="TABATA">TABATA</option>
-                <option value="EMOM">EMOM</option>
-                <option value="FOR TIME">FOR TIME</option>
-                <option value="HYBRID">HYBRID</option>
-                <option value="MUSCU">MUSCU - RENFO</option>
-                <option value="CARDIO">CARDIO - FRACTIONNE</option>
-            </select>
+    <!-- ══ BOUTONS D'ACCÈS ══ -->
+    <section class="accueil-grid">
 
-            <select id="levelFilter">
-                <option value="all">🔼 Difficulté : Tous niveaux 🔼</option>
-                <option value="Facile">Facile 🟢</option>
-                <option value="Moyen">Moyen 🟡</option>
-                <option value="Intense">Intense 🔴</option>
-            </select>
+        <a href="entrainement.html" class="accueil-btn">
+            <img src="images/entrainement.jpeg" alt="Entraînements" class="accueil-btn-icone">
+            <span class="accueil-btn-nom">ENTRAÎNEMENTS</span>
+            <button class="accueil-btn-help" type="button" data-help-titre="ENTRAÎNEMENTS" aria-label="Qu'est-ce que c'est ?">?</button>
+        </a>
 
-            <select id="filter-material">
-                <option value="all">🔼 Matériels : Tous 🔼</option>
-                <option value="poids-corps">Sans matériel</option>
-                <option value="barre">Barre et poids</option>
-                <option value="haltere">Haltère</option>
-                <option value="trapbar">Trap Bar</option>
-                <option value="traction">Barre de traction</option>
-                <option value="rameur">Rameur</option>
-                <option value="bike-erg">BikeErg</option>
-                <option value="ski-erg">SkiErg</option>
-                <option value="tapis-incurve">Tapis de course</option>
-                <option value="assault-bike">Assault Bike</option>
-                <option value="ballon-leste">Ballon lesté</option>
-                <option value="gilet-leste">Gilet lesté</option>
-                <option value="box-jump">Box jump</option>
-                <option value="station-dips">Station à dips</option>
-                <option value="sand-bag">SandBag - Sac lesté</option>
-                <option value="elastique">Bande élastique</option>
-                <option value="machineguidee">Machine guidée</option>
-                <option value="jammer">Jammer arms</option>
-                <option value="landmine">Landmine</option>
-                <option value="kettle">Kettlebell</option>
-            </select>
+        <a href="programme.html" class="accueil-btn">
+            <img src="images/programmes.jpeg" alt="Programmes" class="accueil-btn-icone">
+            <span class="accueil-btn-nom">PROGRAMMES -en test-</span>
+            <button class="accueil-btn-help" type="button" data-help-titre="PROGRAMMES" aria-label="Qu'est-ce que c'est ?">?</button>
+        </a>
 
-            <select id="filter-body">
-                <option value="all">🔼 Corps : Toutes les zones 🔼</option>
-                <option value="haut">Haut du corps</option>
-                <option value="bas">Bas du corps</option>
-                <option value="complet">Corps complet</option>
-                <option value="abdos">Abdos / Core</option>
-            </select>
+        <a href="infos.html" class="accueil-btn">
+            <img src="images/InfoEtSuivi.jpeg" alt="Infos & suivi" class="accueil-btn-icone">
+            <span class="accueil-btn-nom">INFOS &amp; SUIVI</span>
+            <button class="accueil-btn-help" type="button" data-help-titre="INFOS &amp; SUIVI" aria-label="Qu'est-ce que c'est ?">?</button>
+        </a>
 
-            <select id="filter-time">
-                <option value="all">🔼 Durées : Toutes 🔼</option>
-                <option value="court">Moins de 15 min</option>
-                <option value="moyen">15 à 30 min</option>
-                <option value="long">Plus de 30 min</option>
-                <option value="libre">Temps libre / For Time</option>
-            </select>
+        <a href="chrono.html" class="accueil-btn">
+            <img src="images/chrono.jpeg" alt="Chronos" class="accueil-btn-icone">
+            <span class="accueil-btn-nom">CHRONOS</span>
+            <button class="accueil-btn-help" type="button" data-help-titre="CHRONOS" aria-label="Qu'est-ce que c'est ?">?</button>
+        </a>
 
-            <select id="filter-favoris">
-                <option value="all">🔼 Favoris : Tous 🔼</option>
-                <option value="favoris">❤️ Mes favoris</option>
-            </select>
+        <a href="seances_perso.html" class="accueil-btn">
+            <img src="images/MaSeance.jpeg" alt="Ma séance" class="accueil-btn-icone">
+            <span class="accueil-btn-nom">MA SÉANCE</span>
+            <button class="accueil-btn-help" type="button" data-help-titre="MA SÉANCE" aria-label="Qu'est-ce que c'est ?">?</button>
+        </a>
 
-            <div class="filtres-actions">
-                <button onclick="tirageAleatoire()" class="btn-fun" id="btn-tirage" title="Séance au hasard (selon filtres actifs)">🎲 Aléatoire</button>
-                <button onclick="resetFiltres()" class="btn-reset-filtres" title="Remettre tous les filtres à zéro">🔄 Réinitialiser</button>
-            </div>
-        </div>
-    </div>
+    </section>
 
-    <div id="workout-grid" class="card-grid"></div>
+    <!-- ══ DERNIÈRE SÉANCE ══ -->
+    <section class="accueil-card" id="bloc-derniere">
+        <div class="accueil-card-titre">🕘 Dernière séance</div>
+        <div id="derniere-contenu" class="accueil-card-contenu"></div>
+    </section>
+
+    <!-- ══ SYNTHÈSE 7 DERNIERS JOURS ══ -->
+    <section class="accueil-card" id="bloc-7j">
+        <div class="accueil-card-titre">📅 7 derniers jours</div>
+        <div class="accueil-stats" id="stats-7j"></div>
+    </section>
+
+    <!-- ══ PROGRAMME EN COURS ══ -->
+    <section class="accueil-card accueil-card-prog" id="bloc-programme" style="display:none;">
+        <div class="accueil-card-titre">📋 Programme en cours</div>
+        <div id="prog-contenu" class="accueil-card-contenu"></div>
+        <a href="programme.html" class="accueil-btn-prog">→ Ouvrir mon planning</a>
+    </section>
+
 </main>
 
-<!-- Bandeau téléchargement PDF 
-<div class="ebook-banner">
-    <strong>📥 Toutes les séances en PDF</strong>
-    <p>Télécharge le recueil complet de séances pour l'avoir hors-ligne ou l'imprimer.</p>
-    <a href="docs/SEANCES_CROSSTRAINING.pdf" download class="btn-ebook">⬇ Télécharger le PDF complet</a>
-</div> -->
-
-<!-- MODALE SÉANCE -->
-<div id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div id="modal-box">
-        <button id="modal-close" aria-label="Fermer">✕</button>
-        <div id="modal-header">
-            <h2 id="modal-title"></h2>
-            <div class="modal-badges" id="modal-badges"></div>
-        </div>
-        <div id="modal-body"></div>
-        <div id="modal-footer">
-            <button class="btn-modal-close" onclick="closeModal()">Fermer la fiche</button>
-        </div>
+<!-- Pop-up d'aide "?" -->
+<div id="accueil-help-overlay" class="accueil-help-overlay">
+    <div class="accueil-help-box">
+        <div class="accueil-help-titre" id="accueil-help-titre"></div>
+        <p class="accueil-help-texte" id="accueil-help-texte"></p>
+        <button class="accueil-help-close" id="accueil-help-close">Compris</button>
     </div>
 </div>
 
 <button id="backToTop" title="Retour en haut">↑</button>
 
-
-<script src="script.js"></script>
-<!-- ============================================================
-     MODALE MES SÉANCES PERSO
-     ============================================================ -->
-<style>
-#msp-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.6);
-    z-index: 9000;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 16px;
-    overflow-y: auto;
-}
-#msp-overlay.open { display: flex; }
-#msp-box {
-    background: #fff;
-    border-radius: 16px;
-    width: 100%;
-    max-width: 560px;
-    margin: auto;
-    box-shadow: 0 8px 40px rgba(0,0,0,0.22);
-    overflow: hidden;
-}
-#msp-header {
-    background: #1565c0;
-    color: #fff;
-    padding: 16px 20px 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-}
-#msp-header h2 { margin: 0; font-size: 1.05em; letter-spacing: 0.04em; }
-#msp-close {
-    background: none; border: none; color: #fff;
-    font-size: 1.3em; cursor: pointer; padding: 0 4px;
-}
-#msp-toolbar {
-    display: flex;
-    gap: 8px;
-    padding: 10px 16px;
-    background: #e8eaf6;
-    border-bottom: 1px solid #c5cae9;
-    flex-wrap: wrap;
-}
-.msp-toolbar-btn {
-    background: #fff; color: #1565c0; border: 1px solid #1565c0;
-    border-radius: 20px; padding: 6px 14px; font-size: 0.8em;
-    font-weight: 700; cursor: pointer; transition: background 0.15s;
-}
-.msp-toolbar-btn:hover { background: #e3f2fd; }
-#msp-body { padding: 14px 16px 20px; max-height: 65vh; overflow-y: auto; }
-#msp-empty {
-    text-align: center;
-    padding: 30px 16px;
-    color: #777;
-    font-size: 0.9em;
-    line-height: 1.7;
-}
-#msp-empty a {
-    color: #1565c0; font-weight: 700; text-decoration: none;
-}
-#msp-empty a:hover { text-decoration: underline; }
-
-/* Accordéon séance */
-.msp-item {
-    border: 1px solid #dde; border-radius: 10px;
-    margin-bottom: 10px; overflow: hidden;
-}
-.msp-item-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 14px;
-    background: #f5f7ff;
-    gap: 8px;
-    cursor: default;
-}
-.msp-item-left { flex: 1; min-width: 0; }
-.msp-item-nom {
-    font-weight: 700; font-size: 0.95em; color: #1a1a2e;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-@media (max-width: 500px) {
-    .msp-item-nom {
-        white-space: normal;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-    }
-}
-.msp-item-meta {
-    font-size: 0.75em; color: #777; margin-top: 2px;
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-}
-.msp-badge {
-    display: inline-block; padding: 2px 8px; border-radius: 10px;
-    font-size: 0.75em; font-weight: 700; letter-spacing: 0.04em;
-}
-.msp-badge-tabata    { background:#fff3e0; color:#e65100; }
-.msp-badge-amrap     { background:#fce4ec; color:#b71c1c; }
-.msp-badge-emom      { background:#e8f5e9; color:#1b5e20; }
-.msp-badge-fortime   { background:#e3f2fd; color:#0d47a1; }
-.msp-badge-intervalles { background:#f3e5f5; color:#4a148c; }
-.msp-badge-muscu     { background:#fbe9e7; color:#bf360c; }
-
-.msp-btn-go {
-    background: #1a6b3c; color: #fff; border: none;
-    border-radius: 20px; padding: 7px 14px;
-    font-weight: 700; font-size: 0.82em; cursor: pointer;
-    white-space: nowrap; transition: background 0.15s;
-    flex-shrink: 0; min-width: 72px; text-align: center;
-}
-.msp-btn-go:hover { background: #145730; }
-
-.msp-btn-toggle {
-    background: none; border: 1px solid #bbb; color: #555;
-    border-radius: 20px; padding: 5px 8px;
-    font-size: 0.78em; cursor: pointer; white-space: nowrap;
-    flex-shrink: 0; transition: border-color 0.15s;
-    min-width: 72px; text-align: center;
-}
-.msp-btn-toggle:hover { border-color: #1565c0; color: #1565c0; }
-
-@media (max-width: 500px) {
-    .msp-item-header { gap: 5px; }
-    .msp-item-nom { font-size: 0.88em; }
-    .msp-btn-go, .msp-btn-toggle { min-width: 62px; padding: 6px 8px; font-size: 0.75em; }
-}
-
-/* Détail accordéon */
-.msp-item-detail {
-    display: none;
-    padding: 12px 14px 14px;
-    background: #fff;
-    border-top: 1px solid #dde;
-    font-size: 0.85em;
-    color: #333;
-}
-.msp-item-detail.open { display: block; }
-.msp-detail-exo {
-    padding: 3px 0; border-bottom: 1px dashed #eee; color: #444;
-}
-.msp-detail-exo:last-child { border-bottom: none; }
-
-.msp-groupe-bloc {
-    border-left: 3px solid #c5cae9;
-    border-radius: 0 6px 6px 0;
-    background: #f8f9ff;
-    padding: 5px 8px 5px 10px;
-    margin: 5px 0;
-}
-.msp-groupe-label {
-    font-size: 0.7em;
-    font-weight: 700;
-    color: #7986cb;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin-bottom: 3px;
-}
-.msp-detail-exo-groupe {
-    border-bottom: 1px dashed #e8eaf6;
-    padding: 2px 0;
-}
-.msp-detail-exo-groupe:last-child { border-bottom: none; }
-.msp-detail-actions {
-    display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap;
-}
-.msp-btn-edit {
-    background: #fff; color: #1565c0; border: 1.5px solid #1565c0;
-    border-radius: 20px; padding: 6px 16px; font-size: 0.82em;
-    font-weight: 700; cursor: pointer; transition: background 0.15s;
-}
-.msp-btn-edit:hover { background: #e3f2fd; }
-.msp-btn-del {
-    background: #fff; color: #c62828; border: 1.5px solid #c62828;
-    border-radius: 20px; padding: 6px 16px; font-size: 0.82em;
-    font-weight: 700; cursor: pointer; transition: background 0.15s;
-}
-.msp-btn-del:hover { background: #ffebee; }
-</style>
-
-<!-- La modale -->
-<div id="msp-overlay">
-    <div id="msp-box">
-        <div id="msp-header">
-            <h2>⭐ Mes séances perso</h2>
-            <button id="msp-close" onclick="fermerModalSeancesPerso()" aria-label="Fermer">✕</button>
-        </div>
-        <div id="msp-toolbar">
-            <button class="msp-toolbar-btn" onclick="mspExporter()">⬇ Exporter (JSON)</button>
-            <label class="msp-toolbar-btn" style="cursor:pointer;">
-                ⬆ Importer (JSON)
-                <input type="file" id="msp-import-input" accept=".json" style="display:none;" onchange="mspImporter(this)">
-            </label>
-        </div>
-        <div id="msp-body">
-            <div id="msp-empty" style="display:none;">
-                <p>🏋️ Vous n'avez pas encore de séances personnelles sauvegardées.</p>
-                <p>Pour créer votre première séance, rendez-vous dans <a href="seances_perso.html"><strong>MA SÉANCE</strong></a>, configurez votre entraînement dans l'onglet <strong>Préparer</strong>, puis cliquez sur<br><strong>💾 Sauvegarder dans mes séances perso</strong>.</p>
-            </div>
-            <div id="msp-list"></div>
-        </div>
-    </div>
-</div>
-
 <script>
-var SEANCES_PERSO_KEY = 'tht_seances_perso';
+/* ════════════════════════════════════════════════════════════
+   ACCUEIL THT — affichage dernière séance, stats 7 jours,
+   programme en cours. Lecture des carnets locaux :
+   muscu_carnet et wod_carnet (mêmes structures que infos.html).
+   ════════════════════════════════════════════════════════════ */
 
-function seancesPersoLoad() {
-    try { return JSON.parse(localStorage.getItem(SEANCES_PERSO_KEY)) || []; } catch(e) { return []; }
-}
-function seancesPersoSave(data) {
-    try { localStorage.setItem(SEANCES_PERSO_KEY, JSON.stringify(data)); } catch(e) {}
-}
+var AIDE = {
+    'ENTRAÎNEMENTS': "Le catalogue complet des séances : TABATA, AMRAP, EMOM, For Time, renfo/muscu et cardio. Filtre par type, niveau, matériel, zone du corps ou durée, recherche, tirage aléatoire, favoris et panneau Programmes. Chaque séance se lance directement au chrono.",
+    'PROGRAMMES': "Des programmes clé en main sur plusieurs semaines (hybride, force/muscu, PPL, vélo…) ou construits sur mesure, avec planning daté, suivi fait / à faire, saisie des séances extérieures et rappel automatique de tes charges précédentes (surcharge progressive).",
+    'INFOS & SUIVI': "Conseils, modes d'emploi des machines, carnet muscu et carnet WOD & Cardio, calendrier de ton activité et sauvegarde / restauration de toutes tes données.",
+    'CHRONOS': "Chronomètres dédiés : AMRAP, EMOM, For Time, TABATA, intervalles et chrono simple. Comptes à rebours, alertes sonores et vibrations pour suivre la séance sans regarder l'écran.",
+    'MA SÉANCE': "Prépare ta séance sur mesure : temps de travail / repos, exercices, blocs muscu avec séries et charges. Sauvegarde-la dans tes séances perso et relance-la quand tu veux."
+};
 
-/* ── Ouvrir / Fermer ─────────────────────────────────────────── */
-function ouvrirModalSeancesPerso() {
-    mspRendreListe();
-    document.getElementById('msp-overlay').classList.add('open');
-    document.body.style.overflow = 'hidden';
-}
-function fermerModalSeancesPerso() {
-    document.getElementById('msp-overlay').classList.remove('open');
-    document.body.style.overflow = '';
-}
-document.addEventListener('DOMContentLoaded', function() {
-    var overlay = document.getElementById('msp-overlay');
-    if (overlay) overlay.addEventListener('click', function(e) {
-        if (e.target === this) fermerModalSeancesPerso();
+/* ── Pop-up aide ─────────────────────────────────────────── */
+document.querySelectorAll('.accueil-btn-help').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var t = btn.getAttribute('data-help-titre');
+        document.getElementById('accueil-help-titre').innerHTML = t;
+        document.getElementById('accueil-help-texte').textContent = AIDE[t.replace(/&amp;/g, '&')] || '';
+        document.getElementById('accueil-help-overlay').classList.add('open');
     });
 });
+function fermerAide() { document.getElementById('accueil-help-overlay').classList.remove('open'); }
+document.getElementById('accueil-help-close').addEventListener('click', fermerAide);
+document.getElementById('accueil-help-overlay').addEventListener('click', function(e) {
+    if (e.target === this) fermerAide();
+});
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') fermerAide(); });
 
-/* ── Rendu de la liste ───────────────────────────────────────── */
-function mspRendreListe() {
-    var data = seancesPersoLoad();
-    var empty = document.getElementById('msp-empty');
-    var list  = document.getElementById('msp-list');
-    list.innerHTML = '';
+/* ── Lecture des carnets (mêmes formats que conseils.js) ── */
+function parseDateFr(str) {
+    if (!str) return new Date(0);
+    var parts = str.split(' ');
+    var dp = parts[0].split('/');
+    var tp = parts[1] ? parts[1].split(':') : ['0','0'];
+    if (dp.length < 3) return new Date(0);
+    return new Date(parseInt(dp[2]), parseInt(dp[1])-1, parseInt(dp[0]), parseInt(tp[0])||0, parseInt(tp[1])||0);
+}
+function parseDureeSec(str) {
+    if (!str) return 0;
+    var p = String(str).split(':').map(Number);
+    if (p.length === 3) {
+        if (p[2] >= 60 || p[0] > 23) return p[0]*60 + p[1];       // MM:SS:centièmes
+        return p[0]*3600 + p[1]*60 + p[2];                        // HH:MM:SS
+    }
+    if (p.length === 2) return p[0]*60 + p[1];
+    return 0;
+}
+function secToHMS(sec) {
+    sec = Math.round(sec);
+    var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+    var p2 = function(n){ return (n<10?'0':'')+n; };
+    if (h > 0) return h + 'h' + (m>0 ? p2(m) : '');
+    if (m > 0) return m + ' min' + (s>0 ? ' ' + p2(s) + 's' : '');
+    return s + 's';
+}
 
-    if (data.length === 0) {
-        empty.style.display = 'block';
+function collecterActivite() {
+    var toutes = [];
+    try {
+        var muscu = JSON.parse(localStorage.getItem('muscu_carnet') || '{}');
+        Object.keys(muscu).forEach(function(nom) {
+            (muscu[nom] || []).forEach(function(e) {
+                var poidsTotal = 0;
+                (e.resultats || []).forEach(function(exo) {
+                    (exo.series || []).forEach(function(sr) {
+                        poidsTotal += (sr.reps || 0) * (sr.poids || 0);
+                    });
+                });
+                toutes.push({
+                    dateStr: e.date, dateObj: parseDateFr(e.date),
+                    nom: e.nom || nom, type: 'MUSCU',
+                    sec: parseDureeSec(e.duree),
+                    poids: poidsTotal, km: 0
+                });
+            });
+        });
+    } catch(err) {}
+    try {
+        var wod = JSON.parse(localStorage.getItem('wod_carnet') || '{}');
+        Object.keys(wod).forEach(function(nom) {
+            (wod[nom] || []).forEach(function(e) {
+                toutes.push({
+                    dateStr: e.date, dateObj: parseDateFr(e.date),
+                    nom: e.nom || nom, type: e.type || 'CARDIO',
+                    sec: e.duree_sec || parseDureeSec(e.duree || e.temps || ''),
+                    poids: 0, km: e.distance_km || 0
+                });
+            });
+        });
+    } catch(err) {}
+    toutes.sort(function(a, b) { return b.dateObj - a.dateObj; });
+    return toutes;
+}
+
+function esc(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ── Dernière séance ─────────────────────────────────────── */
+function afficherDerniere() {
+    var el = document.getElementById('derniere-contenu');
+    var toutes = collecterActivite().filter(function(e) { return e.dateObj.getTime() > 0; });
+    if (!toutes.length) {
+        el.innerHTML = '<span class="accueil-vide">Aucune séance enregistrée pour l\'instant. Lance ta première séance, elle apparaîtra ici.</span>';
         return;
     }
-    empty.style.display = 'none';
-
-    data.forEach(function(seance, idx) {
-        var item = document.createElement('div');
-        item.className = 'msp-item';
-        item.id = 'msp-item-' + seance.id;
-
-        // Badge type
-        var badgeClass = 'msp-badge msp-badge-' + seance.type;
-        var typeLabel = seance.typeLabel || seance.type.toUpperCase();
-
-        // Résumé exercices pour le détail
-        var detail = mspResumerDetail(seance);
-
-        item.innerHTML =
-            '<div class="msp-item-header">' +
-                '<div class="msp-item-left">' +
-                    '<div class="msp-item-nom">' + escHtml(seance.nom) + '</div>' +
-                    '<div class="msp-item-meta">' +
-                        '<span class="' + badgeClass + '">' + typeLabel + '</span>' +
-                        '<span>Créée le ' + escHtml(seance.dateCreation) + '</span>' +
-                    '</div>' +
-                '</div>' +
-                '<button class="msp-btn-go" onclick="mspGo(\'' + seance.id + '\')">⚡ GO !</button>' +
-                '<button class="msp-btn-toggle" onclick="mspToggle(\'' + seance.id + '\')">▼ Détails</button>' +
-            '</div>' +
-            '<div class="msp-item-detail" id="msp-detail-' + seance.id + '">' +
-                detail +
-                '<div class="msp-detail-actions">' +
-                    '<button class="msp-btn-edit" onclick="mspEditer(\'' + seance.id + '\')">✏️ Modifier</button>' +
-                    '<button class="msp-btn-del"  onclick="mspSupprimer(\'' + seance.id + '\')">🗑 Supprimer</button>' +
-                '</div>' +
-            '</div>';
-
-        list.appendChild(item);
-    });
+    var d = toutes[0];
+    var date = d.dateStr ? d.dateStr.split(' ')[0] : '?';
+    el.innerHTML =
+        '<div class="derniere-nom">' + esc(d.nom) + '</div>' +
+        '<div class="derniere-meta">' +
+            '<span class="derniere-tag">' + esc(d.type) + '</span>' +
+            '<span>📅 ' + esc(date) + '</span>' +
+            (d.sec ? '<span>⏱ ' + secToHMS(d.sec) + '</span>' : '') +
+        '</div>';
 }
 
-/* ── Résumé lisible du contenu ───────────────────────────────── */
-function mspResumerDetail(seance) {
-    var c = seance.chargement;
-    var html = '<div style="margin-bottom:8px;font-size:0.8em;color:#999;">Contenu de la séance :</div>';
-    if (!c) return html + '<em>Contenu non disponible</em>';
+/* ── Stats 7 jours glissants ─────────────────────────────── */
+function afficherStats7() {
+    var el = document.getElementById('stats-7j');
+    var limite = new Date();
+    limite.setDate(limite.getDate() - 7);
+    var recentes = collecterActivite().filter(function(e) { return e.dateObj >= limite; });
 
-    if (c.type === 'surmesure' && c.phases) {
-        c.phases.forEach(function(p) {
-            var label = {travail:'🔥 Travail', repos:'😮 Pause', warmup:'🏃 Warm-up', recup:'🧘 Récup'}[p.type] || p.type;
-            var dur = p.sec ? ' — ' + p.sec + 's' : '';
-            html += '<div class="msp-detail-exo">' + label + dur + (p.text ? ' : ' + escHtml(p.text) : '') + '</div>';
-        });
-        if (c.repeat && c.repeat > 1) html += '<div style="font-size:0.8em;color:#888;margin-top:4px;">🔁 ' + c.repeat + ' tours</div>';
-    } else if ((c.type === 'amrap' || c.type === 'emom' || c.type === 'fortime') && c.exercices) {
-        if (c.duree_min) html += '<div style="font-size:0.8em;color:#888;margin-bottom:4px;">⏱ ' + c.duree_min + ' min</div>';
-        c.exercices.forEach(function(ex) {
-            html += '<div class="msp-detail-exo">▸ ' + escHtml(ex.text) + '</div>';
-        });
-    } else if (c.type === 'intervalles' && c.blocs) {
-        c.blocs.forEach(function(b) {
-            var label = {travail:'🔥', repos:'😮', warmup:'🏃', recup:'🧘'}[b.type] || '▸';
-            var dur = b.dur ? ' ' + b.dur + 's' : '';
-            html += '<div class="msp-detail-exo">' + label + dur + (b.instr ? ' : ' + escHtml(b.instr) : '') + '</div>';
-        });
-    } else if (c.type === 'muscu' && c.blocs) {
-        c.blocs.forEach(function(b) {
-            var typeLabel = {biset:'Biset', superset:'Superset', triset:'Triset'}[b.type] || null;
-            if (typeLabel && (b.exos || []).length > 1) {
-                // Bloc groupé avec encadrement discret
-                var exosHtml = '';
-                (b.exos || []).forEach(function(ex) {
-                    var nbSeries = ex.series ? ex.series.length : 0;
-                    exosHtml += '<div class="msp-detail-exo msp-detail-exo-groupe">▸ ' + escHtml(ex.nom) + (nbSeries ? ' — ' + nbSeries + ' séries' : '') + '</div>';
-                });
-                html += '<div class="msp-groupe-bloc">' +
-                            '<div class="msp-groupe-label">' + typeLabel + '</div>' +
-                            exosHtml +
-                        '</div>';
-            } else {
-                (b.exos || []).forEach(function(ex) {
-                    var nbSeries = ex.series ? ex.series.length : 0;
-                    html += '<div class="msp-detail-exo">▸ ' + escHtml(ex.nom) + (nbSeries ? ' — ' + nbSeries + ' séries' : '') + '</div>';
-                });
-            }
-        });
+    var nb = recentes.length;
+    var sec = 0, poids = 0, km = 0;
+    recentes.forEach(function(e) { sec += e.sec; poids += e.poids; km += e.km; });
+
+    if (!nb) {
+        el.innerHTML = '<span class="accueil-vide">Aucune activité sur les 7 derniers jours. 💪</span>';
+        return;
     }
-    return html;
+    function statBox(ico, val, label) {
+        return '<div class="accueil-stat"><span class="accueil-stat-ico">' + ico + '</span><span class="accueil-stat-val">' + val + '</span><span class="accueil-stat-label">' + label + '</span></div>';
+    }
+    el.innerHTML =
+        statBox('🏋', nb + ' séance' + (nb > 1 ? 's' : ''), 'Séances') +
+        statBox('⏱', secToHMS(sec), 'Temps total') +
+        statBox('💪', poids > 0 ? Math.round(poids).toLocaleString('fr-FR') + ' kg' : '—', 'Poids soulevé') +
+        statBox('📍', km > 0 ? km.toFixed(1) + ' km' : '—', 'Distance');
 }
 
-function escHtml(str) {
-    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+/* ── Programme en cours ──────────────────────────────────── */
+function afficherProgramme() {
+    var bloc = document.getElementById('bloc-programme');
+    var prog = null;
+    try { prog = JSON.parse(localStorage.getItem('tht_programme_actif')); } catch(e) {}
+    if (!prog || !prog.seances) return;
+    var comptables = prog.seances.filter(function(s) { return s.type !== 'repos'; });
+    var faites = comptables.filter(function(s) { return s.faite; }).length;
+    document.getElementById('prog-contenu').innerHTML =
+        '<div class="derniere-nom">' + esc(prog.titre) + '</div>' +
+        '<div class="derniere-meta"><span>✅ ' + faites + ' / ' + comptables.length + ' séances</span></div>';
+    bloc.style.display = 'block';
 }
 
-/* ── Actions ─────────────────────────────────────────────────── */
-function mspGo(id) {
-    var data = seancesPersoLoad();
-    var seance = data.find(function(s) { return s.id === id; });
-    if (!seance) return;
-    var encoded = encodeURIComponent(JSON.stringify(seance.chargement));
-    window.location.href = 'seances_perso.html?seance=' + encoded + '&direct=1';
-}
+afficherDerniere();
+afficherStats7();
+afficherProgramme();
 
-function mspEditer(id) {
-    var data = seancesPersoLoad();
-    var seance = data.find(function(s) { return s.id === id; });
-    if (!seance) return;
-    var encoded = encodeURIComponent(JSON.stringify(seance.chargement));
-    window.location.href = 'seances_perso.html?seance=' + encoded;
-}
-
-function mspToggle(id) {
-    var detail = document.getElementById('msp-detail-' + id);
-    var btn = document.querySelector('#msp-item-' + id + ' .msp-btn-toggle');
-    if (!detail) return;
-    var isOpen = detail.classList.toggle('open');
-    if (btn) btn.textContent = isOpen ? '▲ Réduire' : '▼ Détails';
-}
-
-function mspSupprimer(id) {
-    var data = seancesPersoLoad();
-    var seance = data.find(function(s) { return s.id === id; });
-    if (!seance) return;
-    if (!confirm('Supprimer "' + seance.nom + '" ? Cette action est irréversible.')) return;
-    data = data.filter(function(s) { return s.id !== id; });
-    seancesPersoSave(data);
-    mspRendreListe();
-}
-
-/* ── Export JSON ─────────────────────────────────────────────── */
-function mspExporter() {
-    var data = seancesPersoLoad();
-    if (data.length === 0) { alert('Aucune séance perso à exporter.'); return; }
-    var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'tht_seances_perso_' + new Date().toISOString().slice(0,10) + '.json';
-    a.click();
-    URL.revokeObjectURL(a.href);
-}
-
-/* ── Import JSON ─────────────────────────────────────────────── */
-function mspImporter(input) {
-    var file = input.files[0];
-    if (!file) return;
-    var reader = new FileReader();
-    reader.onload = function(e) {
-        try {
-            var imported = JSON.parse(e.target.result);
-            if (!Array.isArray(imported)) throw new Error('Format invalide');
-            var existing = seancesPersoLoad();
-            var added = 0, replaced = 0;
-            imported.forEach(function(s) {
-                if (!s.id || !s.nom || !s.type || !s.chargement) return;
-                var idx = existing.findIndex(function(e) { return e.id === s.id; });
-                if (idx >= 0) { existing[idx] = s; replaced++; }
-                else { existing.unshift(s); added++; }
-            });
-            seancesPersoSave(existing);
-            alert(added + ' séance(s) ajoutée(s), ' + replaced + ' mise(s) à jour.');
-            mspRendreListe();
-        } catch(err) {
-            alert('Erreur lors de l\'import : fichier JSON invalide.');
-        }
-        input.value = '';
-    };
-    reader.readAsText(file);
-}
-</script>
-
-<script>
-/* ── Panneau filtres rétractable ─────────────────────────────── */
+/* backToTop */
 (function() {
-    // Sur desktop (>= 768px) : ouvert par défaut
-    // Sur mobile (< 768px)   : fermé par défaut
-    var panel = document.getElementById('filtres-panel');
-    var btn   = document.getElementById('btn-toggle-filtres');
-    // Fermé par défaut sur tous les écrans
-
-    window.toggleFiltres = function() {
-        var isOpen = panel.classList.toggle('open');
-        btn.classList.toggle('active', isOpen);
-    };
-
-    // Badge : indique si un filtre est actif (différent de "all")
-    function majBadge() {
-        var selects = document.querySelectorAll('#filtres-panel select');
-        var actif = false;
-        selects.forEach(function(s) { if (s.value !== 'all') actif = true; });
-        var badge = document.getElementById('filtres-badge');
-        if (badge) badge.style.display = actif ? 'inline' : 'none';
-    }
-    document.querySelectorAll('#filtres-panel select').forEach(function(s) {
-        s.addEventListener('change', majBadge);
+    var btn = document.getElementById('backToTop');
+    if (!btn) return;
+    window.addEventListener('scroll', function() {
+        btn.style.display = (window.scrollY > 300) ? 'block' : 'none';
     });
-
-    // Fermer le panneau sur mobile après sélection d'un filtre
-    document.querySelectorAll('#filtres-panel select').forEach(function(s) {
-        s.addEventListener('change', function() {
-            if (window.innerWidth < 768) {
-                panel.classList.remove('open');
-                btn.classList.remove('active');
-            }
-            majBadge();
-        });
-    });
+    btn.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 })();
 </script>
 
