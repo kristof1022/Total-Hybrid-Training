@@ -1564,3 +1564,24 @@ body.dark-mode .accueil-stat-val { color: #9fa8da; }
 body.dark-mode .accueil-help-box { background: #2a2a35; }
 body.dark-mode .accueil-help-titre { color: #9fa8da; }
 body.dark-mode .accueil-help-texte { color: #ddd; }
+
+/* ============================================================
+   BARRE D'OUTILS ENTRAÎNEMENTS — empilement vertical mobile
+   Ordre : recherche / Filtres / Programmes / Mes séances
+   ============================================================ */
+@media (max-width: 600px) {
+    .search-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    .search-toolbar .search-toolbar-input { order: 1; width: 100%; }
+    .search-toolbar #btn-toggle-filtres   { order: 2; }
+    .search-toolbar #btn-toggle-programmes { order: 3; }
+    .search-toolbar #btn-mes-seances-perso { order: 4; }
+    .search-toolbar .btn-toggle-filtres,
+    .search-toolbar .btn-mes-seances {
+        width: 100%;
+        text-align: center;
+    }
+}
