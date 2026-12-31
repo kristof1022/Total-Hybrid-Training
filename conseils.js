@@ -703,6 +703,7 @@ function renderCarnetDetail() {
         if (si === 0 && seances.length > 1) {
             html += '<div style="font-size:0.72em;background:#e8f5e9;color:#2e7d32;padding:3px 8px;border-radius:10px;font-weight:700;">vs précédente ▼</div>';
         }
+        html += '<button class="carnet-del-btn" data-date="' + (seance.date || '').replace(/"/g, '&quot;') + '" title="Effacer cette séance du carnet" style="background:#fff0f0;color:#c62828;border:1px solid #ef9a9a;border-radius:8px;padding:4px 10px;font-size:0.72em;font-weight:700;cursor:pointer;">🗑 Effacer</button>';
         html += '</div>';
 
         // Exercices
@@ -762,6 +763,27 @@ function renderCarnetDetail() {
     });
 
     container.innerHTML = html;
+
+    // Boutons d'effacement d'une séance (carnet muscu)
+    container.querySelectorAll('.carnet-del-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var dateSeance = btn.getAttribute('data-date');
+            if (!confirm('Effacer la séance du ' + dateSeance + ' ?\nCette action est définitive : elle disparaîtra du carnet, du calendrier et des comparaisons "vs précédente".')) return;
+            var data = {};
+            try { data = JSON.parse(localStorage.getItem('muscu_carnet') || '{}'); } catch(e) {}
+            var arr = data[nom] || [];
+            var idx = -1;
+            for (var i = 0; i < arr.length; i++) {
+                if (arr[i].date === dateSeance) { idx = i; break; }
+            }
+            if (idx === -1) return;
+            arr.splice(idx, 1);
+            if (arr.length) data[nom] = arr; else delete data[nom];
+            localStorage.setItem('muscu_carnet', JSON.stringify(data));
+            // Rafraîchir tout le carnet (sélecteur + détail)
+            openCarnetMuscu();
+        });
+    });
 }
 
 function closeModal() {
