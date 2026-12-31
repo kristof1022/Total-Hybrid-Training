@@ -1585,3 +1585,31 @@ body.dark-mode .accueil-help-texte { color: #ddd; }
         text-align: center;
     }
 }
+
+/* ============================================================
+   PANNEAU PROGRAMMES — lisibilité en portrait smartphone
+   ============================================================ */
+@media (max-width: 600px) {
+    /* 1 seule colonne : pas de débordement horizontal sur petits écrans */
+    #programmes-list { grid-template-columns: 1fr; }
+
+    /* Lignes de séance : le titre passe sur 2 lignes au lieu d'être
+       tronqué par les points de suspension ; badges masqués pour
+       libérer de la largeur ; le bouton GO garde sa place */
+    .prog-item { flex-wrap: wrap; row-gap: 6px; padding: 8px; }
+    .prog-item-title {
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        line-height: 1.3;
+    }
+    .prog-item-badges { display: none; }
+
+    /* Le panneau programmes reste lisible même s'il dépasse :
+        il défile en interne au lieu de dépendre du scroll page */
+    #programmes-panel {
+        max-height: calc(100vh - 120px);
+        overflow-y: auto;
+    }
+}
