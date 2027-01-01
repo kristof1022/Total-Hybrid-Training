@@ -447,6 +447,54 @@
         .btn-muscu-recup { background:#1a237e; color:#fff; }
         .btn-muscu-skip { background:#444; color:#fff; }
         .muscu-chrono-bar { text-align:center; font-size:0.8em; color:var(--text-dim); padding:6px; letter-spacing:0.08em; }
+
+        /* ── Onglets blocs muscu : PC/tablette (inchangé) + pastilles numérotées en portrait ── */
+        .muscu-exo-title-line { display:none; }
+        #muscu-exo-tabs .exo-tab { flex:1; min-width:70px; font-size:0.75em; }
+        #muscu-exo-tabs .exo-tab .exo-tab-num { display:none; }
+        #muscu-exo-tabs .exo-tab .exo-tab-nom {
+            display:inline-block; max-width:100%;
+            white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+            vertical-align:bottom;
+        }
+        @media (max-width: 600px) {
+            /* Ligne de titre du bloc actif : visible uniquement en portrait */
+            .muscu-exo-title-line {
+                display:block;
+                background:#80cbc4;
+                color:#000;
+                font-size:0.85em;
+                text-align:center;
+                padding:7px 12px;
+                line-height:1.4;
+                border-bottom:1px solid #ddd;
+            }
+            /* Grille de pastilles numérotées : 4 par ligne, zéro scroll, zéro troncature */
+            #muscu-exo-tabs {
+                display:grid;
+                grid-template-columns:repeat(4, 1fr);
+                gap:8px;
+                padding:10px;
+                justify-content:center;
+            }
+            #muscu-exo-tabs .exo-tab {
+                flex:none;
+                min-width:0;
+                font-size:1.05em;
+                padding:11px 0;
+                border-radius:10px;
+                border:1px solid #333;
+                background:#111;
+                text-align:center;
+            }
+            #muscu-exo-tabs .exo-tab .exo-tab-nom { display:none; }
+            #muscu-exo-tabs .exo-tab .exo-tab-num { display:inline; }
+            #muscu-exo-tabs .exo-tab.active {
+                border-radius:10px;
+                border-bottom:1px solid #1a6b3c;
+            }
+            #muscu-exo-tabs .exo-tab.active .exo-tab-num { color:#ef6c00; }
+        }
         .muscu-serie-exec { display:grid; grid-template-columns:28px 1fr 1fr 1fr auto; gap:8px; align-items:center; padding:10px 14px; border-bottom:1px solid #232340; transition:opacity 0.2s; }
         .muscu-serie-exec.done { opacity:0.4; }
         .muscu-serie-exec.active { background:#1a2a0a; }
@@ -974,6 +1022,8 @@
     <div id="exe-muscu" style="display:none;">
         <div class="exec-header"><h3 id="muscu-exec-title">Séance</h3></div>
         <div class="muscu-chrono-bar">⏱ Durée : <span id="muscu-chrono">00:00</span></div>
+        <!-- Titre du bloc actif (portrait uniquement, avec les pastilles numérotées) -->
+        <div class="muscu-exo-title-line" id="muscu-exo-title-line"></div>
         <!-- Onglets dynamiques par exercice -->
         <div class="mode-tabs" id="muscu-exo-tabs" style="flex-wrap:wrap;"></div>
         <!-- Contenu de chaque onglet exo -->
@@ -3045,6 +3095,22 @@ window.lancer = lancer; // exposé pour permettre le démarrage direct depuis ch
 
 /* ══ EXÉCUTION ═══════════════════════════════════════ */
 
+/* Échappement HTML pour les noms d'exercices dans les onglets */
+function muscuEsc(t) {
+    return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* Met à jour la ligne de titre du bloc actif (portrait) : "2 / 4 ▪ Nom du bloc" */
+function majTitreExo(bi) {
+    var ligne = document.getElementById('muscu-exo-title-line');
+    if (!ligne) return;
+    var total = seanceData.length;
+    var nom = seanceData[bi] && seanceData[bi].exos
+        ? seanceData[bi].exos.map(function(e){ return e.nom; }).join(' / ')
+        : '';
+    ligne.innerHTML = '<strong>' + (bi+1) + ' / ' + total + '</strong> ▪ ' + muscuEsc(nom);
+}
+
 function buildExecPanels() {
     var tabsEl   = document.getElementById('muscu-exo-tabs');
     var panelsEl = document.getElementById('muscu-exo-panels');
@@ -3055,14 +3121,17 @@ function buildExecPanels() {
         var tab = document.createElement('button');
         tab.className = 'mode-tab' + (bi === 0 ? ' active' : '');
         var tabName = bloc.exos.map(function(e){ return e.nom; }).join(' / ');
-        tab.textContent = (bi+1) + '. ' + (tabName.length > 18 ? tabName.substring(0,16)+'\u2026' : tabName);
-        tab.style.cssText = 'flex:1;min-width:70px;font-size:0.75em;';
+        // Le numéro vit dans un span (pastille en portrait), le nom complet dans un autre (PC/tablette).
+        // Plus de troncature JS : le CSS gère l'ellipsis si nécessaire.
+        tab.innerHTML = '<span class="exo-tab-num">' + (bi+1) + '</span><span class="exo-tab-nom">' + muscuEsc(tabName) + '</span>';
+        tab.classList.add('exo-tab');
         (function(bi2) {
             tab.addEventListener('click', function() {
                 tabsEl.querySelectorAll('.mode-tab').forEach(function(t){ t.classList.remove('active'); });
                 panelsEl.querySelectorAll('.muscu-exo-panel').forEach(function(p){ p.classList.remove('active'); });
                 tab.classList.add('active');
                 document.getElementById('muscu-panel-' + bi2).classList.add('active');
+                majTitreExo(bi2);
             });
         })(bi);
         tabsEl.appendChild(tab);
@@ -3158,6 +3227,9 @@ function buildExecPanels() {
         panel.appendChild(rbRow);
         panelsEl.appendChild(panel);
     });
+
+    // Initialiser la ligne de titre du bloc actif (portrait)
+    majTitreExo(0);
 
     // Ajouter bouton FIN DE SÉANCE sur le dernier panel
     var lastPanel = document.getElementById('muscu-panel-' + (seanceData.length-1));
