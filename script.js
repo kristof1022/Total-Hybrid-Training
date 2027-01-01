@@ -1695,6 +1695,29 @@ boutons: "edit"      // uniquement "🚀 Charger et modifier" (= comportement ac
         }
     }, 
   
+       { title: "HYROX WOD - 5 Rounds (FOR TIME)", material: ["kettle", "tapis-incurve"], body: "complet", duration: 0, type: "HYBRID", level: "Intense", boutons: "direct", desc: "<strong>5 TOURS FOR TIME :</strong> 20 Air squats, 20 Kettlebell swings, 800m de course, 15 Burpees.",
+          details: { format_label: "HYROX — 5 ROUNDS FOR TIME", intro: "Effectuer 5 tours, le plus vite possible :", exercises: [
+              { text: "20 Air squats (poids du corps)" },
+              { text: "20 Kettlebell swings (amplitude américaine ou russe, charge adaptée)" },
+              { text: "800m de course (tapis ou extérieur)" },
+              { text: "15 Burpees" },
+              { text: "→ Répéter 5 tours au total" }
+          ],
+                    conseil: "Format Hybride : enchaîner sans pause programmée, la récupération se gère au tempo.<br>▪️ Swings : charge classique 16-24 kg selon ton niveau<br>▪️ Course : viser un rythme régulier tenable sur les 5 tours plutôt qu'un sprint<br>▪️ Burpees : privilégier la constance du rythme<br><br>🔹Pour lancer la séance : clic sur ⚡GO!⚡",
+                    chargeable: true,
+                    chargement: {
+                      type: "fortime",
+                      nom: "HYROX WOD - 5 Rounds",
+                      exercices: [
+                        { text: "<u>5 ROUNDS :</u>" },
+                        { text: "20 Air squats" },
+                        { text: "20 Kettlebell swings" },
+                        { text: "800m Run" },
+                        { text: "15 Burpees" }
+                      ]
+                    }
+                   }},
+  
   
     { title: "WOD P'F''T", material: ["poids-corps", "tapis-incurve", "rameur", "ballon-leste"], body: "complet", duration: 0, type: "HYBRID", level: "Intense", boutons: "direct", desc: "<strong>FOR TIME:</strong> 1000m de course à pied, 50 Burpees Broad Jumps, 100 fentes stationnaires, 1000m de rameur, 30 pompes relâchement des mains (push-ups hand release), 100 Wallballs (6 kg pour les hommes / 4 kg pour les femmes).",
       details: { format_label: "WOD P'F''T", intro: "FOR TIME :", exercises: [
